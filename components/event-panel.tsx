@@ -25,12 +25,14 @@ function sameNames(left: string[], right: string[]): boolean {
 type EventPanelProps = {
   event: GospelEvent;
   events: GospelEvent[];
-  expanded: boolean;
-  onToggleExpanded: () => void;
   onSelect: (id: number) => void;
+  /** Study notes only, under the phase screen. */
+  studyOnly?: boolean;
+  expanded?: boolean;
+  onToggleExpanded?: () => void;
 };
 
-export function EventPanel({ event, events, expanded, onToggleExpanded, onSelect }: EventPanelProps) {
+export function EventPanel({ event, events, expanded = true, onToggleExpanded, onSelect, studyOnly = false }: EventPanelProps) {
   const { locale, t } = useI18n();
   const title = eventField(event, "title", locale);
   const place = eventField(event, "place", locale);
@@ -43,6 +45,57 @@ export function EventPanel({ event, events, expanded, onToggleExpanded, onSelect
   const characters = eventCharacters(event, locale);
   const related = eventsAtPlace(events, event);
   const clauses = event.certainty.split(/\s*\/\s*/).filter(Boolean);
+
+  if (studyOnly) {
+    return (
+      <div>
+        <Section title={t.period}>
+          <p className="text-sm leading-relaxed">{period}</p>
+        </Section>
+        <Section title={t.jewish}>
+          <p className="text-sm leading-relaxed text-foreground/90">{jewish}</p>
+        </Section>
+        <Section title={t.history}>
+          <p className="text-sm leading-relaxed text-foreground/90">{history}</p>
+        </Section>
+        {related.length > 0 ? (
+          <Section title={t.samePlace}>
+            <ul className="space-y-1">
+              {related.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(item.id)}
+                    className="text-left text-sm underline decoration-[#d9d0c0] underline-offset-4 hover:decoration-[#6e2c28]"
+                  >
+                    {item.id}. {eventField(item, "title", locale)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
+        {notes.length > 0 ? (
+          <>
+            <Separator className="my-3" />
+            <Collapsible>
+              <CollapsibleTrigger className="flex w-full items-center justify-between py-1 text-left text-sm font-medium">
+                {t.notes}
+                <span aria-hidden className="text-muted-foreground">
+                  +
+                </span>
+              </CollapsibleTrigger>
+              <CollapsibleContent className="space-y-2 pt-2 text-sm leading-relaxed text-muted-foreground">
+                {notes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
+              </CollapsibleContent>
+            </Collapsible>
+          </>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <article className="flex h-full max-h-[inherit] min-h-0 flex-1 flex-col overflow-hidden bg-card text-card-foreground">

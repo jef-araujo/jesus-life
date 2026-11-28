@@ -6,8 +6,8 @@
     "predev": "node scripts/copy-map-worker.mjs",
     "prebuild": "node scripts/copy-map-worker.mjs",
     "dev": "next dev -H 0.0.0.0 -p 3847",
-    "build": "node scripts/validate-events.mjs && next build",
-    "validate": "node scripts/validate-events.mjs",
+    "build": "node scripts/validate-events.mjs && node scripts/validate-company.mjs && next build",
+    "validate": "node scripts/validate-events.mjs && node scripts/validate-company.mjs",
     "lint": "eslint"
   },
   "dependencies": {

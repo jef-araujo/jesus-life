@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "principle": "A companhia segue só o que os trechos citados de cada acontecimento nomeiam. Silhueta apagada não é presença. Identificações tradicionais ficam marcadas.",
+  "josephLastEvent": 9,
+  "josephUnnamedEvents": [6],
+  "judasWithdrawnAfter": 47,
+  "maryPresent": [1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 15, 51],
+  "josephPresent": [3, 4, 5, 7, 8, 9],
+  "angelEvents": [1, 4, 7, 8, 12, 53, 54, 58],
+  "belovedEvents": [51, 53],
+  "sceneTitleEvents": [1, 10, 30, 49, 52, 53],
+  "unnamedDiscipleUntil": 24,
+  "groupEvents": [14, 15, 16, 18, 24, 26, 28, 29, 31, 32, 33, 34, 36, 39, 41, 42, 43, 44, 46, 47, 48, 56, 57, 58],
+  "apostles": [
+    {
+      "id": "peter",
+      "callEvent": 13,
+      "call": "Jo 1:40-42",
+      "namedEvents": [13, 20, 22, 25, 32, 33, 34, 35, 46, 48, 57]
+    },
+    {
+      "id": "andrew",
+      "callEvent": 13,
+      "call": "Jo 1:40",
+      "namedEvents": [13, 20, 22, 25, 31, 46]
+    },
+    {
+      "id": "james",
+      "callEvent": 20,
+      "call": "Mt 4:21; Mc 1:19",
+      "namedEvents": [20, 22, 25, 35, 36, 46, 48, 57]
+    },
+    {
+      "id": "john",
+      "callEvent": 20,
+      "call": "Mt 4:21; Mc 1:19",
+      "namedEvents": [20, 22, 25, 35, 36, 46, 48, 57]
+    },
+    {
+      "id": "philip",
+      "callEvent": 13,
+      "call": "Jo 1:43",
+      "namedEvents": [13, 25, 31]
+    },
+    {
+      "id": "nathanael",
+      "callEvent": 13,
+      "call": "Jo 1:45-51",
+      "nameNote": "nathanael",
+      "namedEvents": [13, 25, 57]
+    },
+    {
+      "id": "matthew",
+      "callEvent": 24,
+      "call": "Mt 9:9; Mc 2:14; Lc 5:27",
+      "nameNote": "matthew",
+      "namedEvents": [24, 25]
+    },
+    {
+      "id": "thomas",
+      "callEvent": 25,
+      "call": "Mc 3:18; Lc 6:15; Mt 10:3",
+      "namedEvents": [25, 41, 56, 57]
+    },
+    {
+      "id": "james-alphaeus",
+      "callEvent": 25,
+      "call": "Mt 10:3; Mc 3:18; Lc 6:15",
+      "namedEvents": [25]
+    },
+    {
+      "id": "thaddaeus",
+      "callEvent": 25,
+      "call": "Mt 10:3; Mc 3:18; Lc 6:16",
+      "nameNote": "thaddaeus",
+      "namedEvents": [25]
+    },
+    {
+      "id": "simon-zealot",
+      "callEvent": 25,
+      "call": "Mt 10:4; Mc 3:18; Lc 6:15",
+      "namedEvents": [25]
+    },
+    {
+      "id": "judas",
+      "callEvent": 25,
+      "call": "Mt 10:4; Mc 3:19; Lc 6:16",
+      "namedEvents": [25, 33, 43, 47]
+    }
+  ]
+}
