@@ -196,7 +196,6 @@
       "characters": [
         "Magos",
         "Maria",
-        "José",
         "Jesus",
         "Herodes",
         "Sacerdotes e escribas"
@@ -206,7 +205,6 @@
         "lng": 35.2024
       },
       "companions": [
-        "José",
         "Maria",
         "Jesus (menino)",
         "Magos"
@@ -217,7 +215,8 @@
       "certainty": "alta (evento) / debatida (ordem e momento)",
       "review_notes": [
         "ORDEM: Magos após a apresentação (Lc 2:22-38) e antes da fuga — leitura harmonizadora mais comum; alternativa: Magos antes da apresentação (se a família foi ao Egito logo depois da apresentação, a ordem cabe). Sinalizado como debatido.",
-        "Número, nomes e 'reis' são tradição, não texto; local em Belém (Mt 2:1,8,11), com passagem prévia por Jerusalém (Mt 2:1-8)."
+        "Número, nomes e 'reis' são tradição, não texto; local em Belém (Mt 2:1,8,11), com passagem prévia por Jerusalém (Mt 2:1-8).",
+        "Mt 2:11 nomeia o menino com Maria, sua mãe. José não é nomeado na visita dos magos; é nomeado de novo na fuga (Mt 2:13). Removido de characters e companions deste acontecimento."
       ]
     },
     {
@@ -718,10 +717,6 @@
       "characters": [
         "Jesus",
         "Homem com espírito imundo",
-        "Pedro",
-        "André",
-        "Tiago",
-        "João",
         "Multidão"
       ],
       "coordinates": {
@@ -729,18 +724,15 @@
         "lng": 35.575
       },
       "companions": [
-        "Jesus",
-        "Pedro",
-        "André",
-        "Tiago",
-        "João"
+        "Jesus"
       ],
       "approx_period": "c. 28 d.C.",
       "jewish_context": "Cena em sábado na sinagoga, centro de leitura e ensino (Mc 1:21). O povo se admira de um ensino 'com autoridade, e não como os escribas' (Mc 1:22).",
       "historical_notes": "Cafarnaum era base do ministério galileu (Mt 4:13). Lc 7:5 menciona uma sinagoga de Cafarnaum edificada por um centurião; a sinagoga de calcário hoje visível é posterior (séc. IV–V d.C.).",
       "certainty": "alta",
       "review_notes": [
-        "A sinagoga de calcário visível é tardia; sob ela há basalto mais antigo, mas a ligação com o século I é debatida."
+        "A sinagoga de calcário visível é tardia; sob ela há basalto mais antigo, mas a ligação com o século I é debatida.",
+        "Mc 1:21 diz que «eles» entraram em Cafarnaum. Os quatro são nomeados no chamado (Mc 1:16-20) e de novo em Mc 1:29, não nestes versículos da sinagoga. Não ficam em companions como se o trecho os nomeasse."
       ]
     },
     {
@@ -810,7 +802,6 @@
       },
       "companions": [
         "Jesus",
-        "Discípulos",
         "Quatro homens que carregam o paralítico (Mc 2:3)",
         "Escribas (Mc 2:6)"
       ],
@@ -820,7 +811,8 @@
       "certainty": "alta (evento) / indeterminada (local do leproso)",
       "review_notes": [
         "Lc 5:12-26 cobre os dois episódios (5:12-16 leproso; 5:17-26 paralítico).",
-        "ORDEM: Mt 8:1-4 vem após o Sermão do Monte; Mc/Lc, antes. Sinalizado."
+        "ORDEM: Mt 8:1-4 vem após o Sermão do Monte; Mc/Lc, antes. Sinalizado.",
+        "Mc 1:40-45 e Mc 2:1-12 não nomeiam discípulos. Mc 2:3 fala de quatro homens que carregam o paralítico. «Discípulos» saiu de companions."
       ]
     },
     {
@@ -1327,7 +1319,6 @@
       },
       "companions": [
         "Jesus",
-        "Discípulos",
         "Maria",
         "Marta"
       ],
@@ -1336,7 +1327,8 @@
       "historical_notes": "Lc 10:38 diz apenas 'certa aldeia'; a identificação com Betânia vem de Jo 11:1; 12:1-3, que nomeia Maria e Marta. Betânia (al-Eizariya) fica a 15 estádios (~3 km) de Jerusalém (Jo 11:18), no lado leste do Monte das Oliveiras.",
       "certainty": "alta (evento) / debatida (local e momento)",
       "review_notes": [
-        "Lucas insere o episódio na narrativa de viagem (Lc 10); muitos o associam a uma visita a Betânia na ida para Tendas (Jo 7) ou Dedicação (Jo 10:22) — debatido."
+        "Lucas insere o episódio na narrativa de viagem (Lc 10); muitos o associam a uma visita a Betânia na ida para Tendas (Jo 7) ou Dedicação (Jo 10:22) — debatido.",
+        "Lc 10:38: «eles» iam pelo caminho; a casa nomeia Jesus, Marta e Maria. O texto não diz que os discípulos entraram. «Discípulos» saiu de companions."
       ]
     },
     {
@@ -1621,8 +1613,7 @@
         "lng": 35.2354
       },
       "companions": [
-        "Jesus",
-        "Os Doze"
+        "Jesus"
       ],
       "approx_period": "c. 30 d.C. (segunda-feira, Mc 11:12-19)",
       "jewish_context": "Jesus cita Is 56:7 ('casa de oração para todas as nações') e Jr 7:11 ('covil de salteadores'). Comércio de animais e câmbio de moedas no pátio exterior do Templo (Pátio dos Gentios). A reação das autoridades (Mc 11:18) mostra a ameaça aos sumos sacerdotes.",
@@ -1630,7 +1621,8 @@
       "certainty": "alta (evento) / debatida (relação com Jo 2)",
       "review_notes": [
         "ORDEM: Mt 21:12 e Lc 19:45 colocam a purificação no dia da entrada; Mc 11:11-19 a coloca no dia seguinte, após a figueira (Mc 11:12-14; Mt 21:18-22).",
-        "Evento 16 (Jo 2) e este: uma ou duas purificações? Ver evento 16."
+        "Evento 16 (Jo 2) e este: uma ou duas purificações? Ver evento 16.",
+        "Mc 11:15 diz «eles» chegaram a Jerusalém. Os Doze são nomeados na saída da véspera (Mc 11:11, acontecimento anterior), não de novo nestes versículos. «Os Doze» saiu de companions."
       ]
     },
     {

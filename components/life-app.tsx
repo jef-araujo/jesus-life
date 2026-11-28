@@ -3,31 +3,60 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { EventPanel } from "@/components/event-panel";
+import { CompanionsPanel } from "@/components/companions-panel";
 import { LifeMap, type MapCommand } from "@/components/life-map";
+import { PhaseScreen } from "@/components/phase-screen";
 import { TimelineBar } from "@/components/timeline-bar";
 import { dataset, eventField } from "@/lib/events";
 import { I18nProvider, useI18n } from "@/lib/i18n";
+import { clearProgress, readProgress, writeProgress } from "@/lib/progress";
 import { cn } from "cn";
 
 function StudyMap() {
   const { locale, setLocale, t } = useI18n();
   const events = dataset.events;
   const [selectedId, setSelectedId] = useState(events[0]?.id ?? 1);
+  const [visited, setVisited] = useState<number[]>([]);
+  const [hydrated, setHydrated] = useState(false);
   const [expanded, setExpanded] = useState(true);
+  const [sheetTab, setSheetTab] = useState<"phase" | "company">("phase");
   const [narrow, setNarrow] = useState(false);
   const [command, setCommand] = useState<MapCommand | null>(null);
   const token = useRef(0);
+  const booted = useRef(false);
   const indexRef = useRef<HTMLDialogElement>(null);
   const aboutRef = useRef<HTMLDialogElement>(null);
+  const resetRef = useRef<HTMLDialogElement>(null);
   const selected = events.find((event) => event.id === selectedId) ?? events[0];
 
   const go = useCallback((id: number, fly: boolean) => {
     setSelectedId(id);
+    setExpanded(true);
+    setSheetTab("phase");
     if (!fly) return;
     token.current += 1;
     setCommand({ kind: "event", id, token: token.current });
   }, []);
+
+  useEffect(() => {
+    if (booted.current) return;
+    booted.current = true;
+    const valid = new Set(events.map((event) => event.id));
+    const stored = readProgress(valid);
+    setVisited(stored.visited);
+    setHydrated(true);
+    if (stored.current && stored.current !== (events[0]?.id ?? 1)) go(stored.current, true);
+  }, [events, go]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    setVisited((current) => (current.includes(selectedId) ? current : [...current, selectedId].sort((a, b) => a - b)));
+  }, [hydrated, selectedId]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    writeProgress({ visited, current: selectedId });
+  }, [hydrated, visited, selectedId]);
 
   const view = (kind: "region" | "route") => {
     token.current += 1;
@@ -65,7 +94,11 @@ function StudyMap() {
       <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-2 sm:px-4">
         <div className="min-w-[10rem] flex-1">
           <p className="font-heading text-xl leading-none tracking-tight">Jesus Life</p>
-          <p className="mt-1 truncate text-xs text-muted-foreground">{t.tagline}</p>
+          <p className="mt-1 truncate text-xs text-muted-foreground">
+            {t.tagline}
+            <span className="px-1">·</span>
+            {t.seenCount.replace("{seen}", String(visited.length)).replace("{total}", String(events.length))}
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           <Button type="button" variant="outline" className="h-9" onClick={() => view("region")}>
@@ -79,6 +112,9 @@ function StudyMap() {
           </Button>
           <Button type="button" variant="ghost" className="h-9" onClick={() => aboutRef.current?.showModal()}>
             {t.about}
+          </Button>
+          <Button type="button" variant="outline" className="h-9" onClick={() => resetRef.current?.showModal()}>
+            {t.reset}
           </Button>
           <div className="ml-1 flex rounded-md border border-border p-0.5" role="group" aria-label={t.language}>
             <button
@@ -111,16 +147,16 @@ function StudyMap() {
       ) : null}
       <ul className="flex gap-3 overflow-x-auto border-b px-3 py-1.5 text-[10px] text-muted-foreground md:hidden">
         <li className="flex shrink-0 items-center gap-1.5">
-          <span className="inline-block size-2 rounded-full bg-[#2f3b2e]" />
-          {t.legendBiblical}
+          <span className="inline-block size-2 rounded-full bg-[#c6a15a]" />
+          {t.legendDone}
         </li>
         <li className="flex shrink-0 items-center gap-1.5">
-          <span className="inline-block size-2 rounded-full bg-[#8a5a32]" />
-          {t.legendTraditional}
+          <span className="inline-block size-2 rounded-full bg-[#8d6b2f]" />
+          {t.legendCurrent}
         </li>
         <li className="flex shrink-0 items-center gap-1.5">
-          <span className="inline-block size-2 rounded-full bg-[#5e564c]" />
-          {t.legendUncertain}
+          <span className="inline-block size-2 rounded-full bg-[#d5cbb8]" />
+          {t.legendFuture}
         </li>
       </ul>
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
@@ -128,27 +164,28 @@ function StudyMap() {
           <LifeMap
             events={events}
             selectedId={selected.id}
+            visitedIds={visited}
             onSelect={(id) => go(id, true)}
             command={command}
             coverRatio={narrow && expanded ? 0.7 : 0}
             loadingLabel={t.loadingMap}
             errorLabel={t.mapError}
           />
-          <ul className="pointer-events-none absolute top-3 left-14 z-10 hidden max-w-none space-y-1 bg-card/90 px-2.5 py-2 text-[11px] leading-snug text-foreground shadow-sm md:block">
+          <ul className="pointer-events-none absolute bottom-3 left-3 z-10 hidden max-w-none space-y-1 bg-card px-2.5 py-2 text-[11px] leading-snug text-foreground shadow-sm md:block">
             <li className="flex items-center gap-2">
-              <span className="inline-block size-2.5 rounded-full bg-[#2f3b2e]" />
-              {t.legendBiblical}
+              <span className="inline-block size-2.5 rounded-full bg-[#c6a15a]" />
+              {t.legendDone}
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block size-2.5 rounded-full bg-[#8a5a32]" />
-              {t.legendTraditional}
+              <span className="inline-block size-2.5 rounded-full bg-[#8d6b2f]" />
+              {t.legendCurrent}
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block size-2.5 rounded-full bg-[#5e564c]" />
-              {t.legendUncertain}
+              <span className="inline-block size-2.5 rounded-full bg-[#d5cbb8]" />
+              {t.legendFuture}
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block h-0.5 w-3 bg-[#7a3e36]" />
+              <span className="inline-block h-0.5 w-3 bg-[#e6c36a]" />
               {t.legendRoute}
             </li>
           </ul>
@@ -157,16 +194,47 @@ function StudyMap() {
           className={cn(
             "absolute inset-x-0 bottom-0 z-20 flex min-h-0 w-full flex-col overflow-hidden border-t bg-card shadow-[0_-8px_24px_rgba(42,36,28,0.06)]",
             expanded ? "h-[70%] max-h-full" : "h-auto",
-            "md:static md:z-auto md:h-full md:max-h-none md:w-[min(26rem,38vw)] md:border-t-0 md:border-l md:shadow-none",
+            "md:static md:z-auto md:h-full md:max-h-none md:w-[min(28rem,40vw)] md:border-t-0 md:border-l md:shadow-none",
           )}
         >
-          <EventPanel
-            event={selected}
-            events={events}
-            expanded={expanded}
-            onToggleExpanded={() => setExpanded((value) => !value)}
-            onSelect={(id) => go(id, true)}
-          />
+          <button
+            type="button"
+            className="flex w-full justify-center pt-2 md:hidden"
+            onClick={() => setExpanded((value) => !value)}
+            aria-expanded={expanded}
+            aria-label={expanded ? t.collapse : t.expand}
+          >
+            <span className="block h-1 w-10 rounded-full bg-border" />
+          </button>
+          <div className={cn("flex border-b md:hidden", !expanded && "hidden")}>
+            <button
+              type="button"
+              className={cn("h-9 flex-1 text-sm", sheetTab === "phase" ? "border-b-2 border-[#8d6b2f] font-medium" : "text-muted-foreground")}
+              onClick={() => setSheetTab("phase")}
+            >
+              {t.tabPhase}
+            </button>
+            <button
+              type="button"
+              className={cn("h-9 flex-1 text-sm", sheetTab === "company" ? "border-b-2 border-[#8d6b2f] font-medium" : "text-muted-foreground")}
+              onClick={() => setSheetTab("company")}
+            >
+              {t.tabCompany}
+            </button>
+          </div>
+          <div className={cn("flex min-h-0 flex-1 flex-col", !expanded && "max-md:hidden")}>
+            <div
+              className={cn(
+                "md:max-h-[38%] md:shrink-0 md:overflow-y-auto md:border-b",
+                sheetTab === "company" ? "max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto" : "max-md:hidden",
+              )}
+            >
+              <CompanionsPanel eventId={selected.id} />
+            </div>
+            <div className={cn("min-h-0 flex-1 overflow-y-auto", sheetTab !== "phase" && "max-md:hidden")}>
+              <PhaseScreen event={selected} events={events} visited={visited} onSelect={(id) => go(id, true)} />
+            </div>
+          </div>
         </aside>
       </div>
       <TimelineBar events={events} selected={selected} onSelect={(id) => go(id, true)} />
@@ -273,6 +341,33 @@ function StudyMap() {
               </ul>
             </div>
           ) : null}
+        </div>
+      </dialog>
+
+      <dialog
+        ref={resetRef}
+        className="m-auto w-[min(28rem,calc(100%-1.5rem))] border border-border bg-card p-0 text-foreground backdrop:bg-[#2a241c]/40"
+      >
+        <div className="px-4 py-4">
+          <h2 className="font-heading text-lg">{t.resetTitle}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.resetBody}</p>
+          <div className="mt-4 flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => resetRef.current?.close()}>
+              {t.cancel}
+            </Button>
+            <Button
+              type="button"
+              onClick={() => {
+                clearProgress();
+                setVisited([]);
+                resetRef.current?.close();
+                const first = events[0];
+                if (first) go(first.id, true);
+              }}
+            >
+              {t.resetConfirm}
+            </Button>
+          </div>
         </div>
       </dialog>
     </div>

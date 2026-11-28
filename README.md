@@ -49,6 +49,12 @@ O código do aplicativo está sob a licença MIT, no arquivo [LICENSE](LICENSE).
 
 Os dados bíblicos e as notas (`data/events.json` e `data/revisao-events.md`) são oferecidos para reuso não comercial, com atribuição a este projeto e à revisão registrada em `review_meta`. Não há, no arquivo, outra escolha de licença que substitua esta.
 
+## A caminhada
+
+Sobre o mapa há uma caminhada: o caminho em ouro segue a ordem dos acontecimentos, o ponto atual se destaca, e as fases já abertas ficam marcadas neste navegador (`localStorage`, com opção de recomeçar). O painel «Quem está com Jesus» acende a companhia só a partir do trecho em que os Evangelhos a nomeiam. Silhueta apagada não é presença. José deixa de aparecer depois do encontro no templo (Lc 2:41-52); o texto não diz o que ocorreu com ele. Natanael e Bartolomeu, Mateus e Levi, Tadeu e Judas filho de Tiago ficam com a ressalva de que a identificação é tradicional onde o texto não a faz. O outro discípulo de Jo 1:35-40 não é tratado como João.
+
+Cada fase guarda um espaço para uma ilustração histórica. Esse espaço está vazio de propósito.
+
 ## O que fica para depois
 
-Não há quiz, cenas ilustradas nem figuras de pessoas. As pastas `features/quiz`, `features/scenes` e `features/sprites` estão reservadas. Quando forem feitas, devem ler os acontecimentos de `lib/events.ts` e não criar um segundo relato.
+Não há quiz, nem ilustração desenhada de cada acontecimento. `features/quiz` continua reservado. `features/scenes` e `features/sprites` desenham a placa vazia e as silhuetas da caminhada, e devem continuar lendo os acontecimentos de `lib/events.ts` sem criar um segundo relato.
