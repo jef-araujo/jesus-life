@@ -12,9 +12,10 @@ import {
   type MapMouseEvent,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { publicPath } from "@/lib/base-path";
 
 if (typeof window !== "undefined") {
-  setWorkerUrl("/maplibre-gl-worker.mjs");
+  setWorkerUrl(publicPath("/maplibre-gl-worker.mjs"));
 }
 import { ISRAEL_VIEW, routeBounds, withDisplayPoints } from "@/lib/geo";
 import type { GospelEvent } from "@/lib/types";
