@@ -4,6 +4,8 @@ Mapa de estudo, sem fins lucrativos, para memorizar os lugares, os acontecimento
 
 O mapa mostra cinquenta e oito pontos em ordem, ligados por um caminho. Vários acontecimentos acontecem no mesmo lugar (o templo, Cafarnaum, o túmulo). Esses pontos são afastados o suficiente para cada um poder ser aberto, e agrupados quando o mapa está distante.
 
+O mapa publicado está em [https://jef-araujo.github.io/jesus-life/](https://jef-araujo.github.io/jesus-life/).
+
 ## Princípio
 
 Nada que os Evangelhos não dizem é apresentado como texto bíblico. Tradição, debate e o que o texto não informa ficam na certeza do próprio arquivo: `alta`, `tradicional`, `debatida` ou `indeterminada`.
@@ -27,7 +29,9 @@ A exportação estática, pronta para publicar sem servidor de aplicação:
 npm run build
 ```
 
-O resultado fica em `out/`. Os mapas vêm do [OpenFreeMap](https://openfreemap.org/) (estilo Positron), sem chave de API. A atribuição do mapa deve permanecer visível. `npm run dev` e `npm run build` copiam o worker do MapLibre para `public/` antes de subir o mapa.
+O resultado fica em `out/`. Sem `NEXT_PUBLIC_BASE_PATH`, essa exportação e o `npm run dev` ficam na raiz. A publicação no GitHub Pages define `NEXT_PUBLIC_BASE_PATH=/jesus-life` só nesse build, para que rotas, ícone, arquivos em `public/` e o worker do MapLibre saiam em `/jesus-life`. Os acontecimentos (`data/events.json`) e os textos de interface (`locales/`) entram no pacote JavaScript, servido com o mesmo prefixo.
+
+Cada push em `main` constrói essa exportação e publica com as ações oficiais do GitHub Pages. Os mapas vêm do [OpenFreeMap](https://openfreemap.org/) (estilo Positron), sem chave de API. A atribuição do mapa deve permanecer visível. `npm run dev` e `npm run build` copiam o worker do MapLibre para `public/` antes de subir o mapa.
 
 ## Os dados
 
