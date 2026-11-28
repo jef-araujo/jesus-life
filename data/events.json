@@ -39,6 +39,44 @@
     {
       "id": 2,
       "phase": "Nascimento e Infância",
+      "title": "Visitação (Maria e Isabel) e nascimento de João",
+      "location": "Região montanhosa da Judeia (cidade não nomeada; tradição: Ein Karem)",
+      "region": "Judeia",
+      "summary": "Maria vai à região montanhosa, entra na casa de Zacarias e saúda Isabel. O menino salta no ventre, Isabel fica cheia do Espírito Santo e Maria entoa o seu cântico. Maria permanece cerca de três meses e volta para casa. Nasce João; no oitavo dia é circuncidado, recebe o nome João, e Zacarias volta a falar e profetiza.",
+      "scriptures": [
+        "Lc 1:39-80"
+      ],
+      "characters": [
+        "Maria",
+        "Isabel",
+        "Zacarias",
+        "João",
+        "Jesus (no ventre, Lc 1:42)",
+        "Vizinhos e parentes"
+      ],
+      "coordinates": {
+        "lat": 31.7654,
+        "lng": 35.1632
+      },
+      "companions": [
+        "Maria",
+        "Isabel",
+        "Zacarias",
+        "João (recém-nascido)"
+      ],
+      "approx_period": "c. 7–5 a.C. (após a anunciação; João nasce antes de Jesus)",
+      "jewish_context": "Isabel é da família de Arão e Maria é sua parenta (Lc 1:5,36). A circuncisão e o nome de João são no oitavo dia (Lc 1:59; Gn 17:12). Os cânticos de Maria e de Zacarias falam da misericórdia a Abraão e da casa de Davi (Lc 1:54-55, 68-73).",
+      "historical_notes": "Lc 1:39 diz apenas 'uma cidade de Judá', na região montanhosa. Ein Karem, a oeste de Jerusalém, é identificação tradicional; o texto não nomeia a aldeia. O nome latino Magnificat não está no Evangelho. Zacarias está mudo desde Lc 1:20 e volta a falar em Lc 1:64.",
+      "certainty": "alta (evento) / tradicional (cidade)",
+      "review_notes": [
+        "Lc 1:39-56 é a visita; Lc 1:57-80 é o nascimento, o nome e o cântico de Zacarias. Os dois blocos ficam entre a anunciação (Lc 1:26-38) e o nascimento de Jesus (Lc 2).",
+        "Lc 1:36: na anunciação, Isabel estava no sexto mês. Maria fica cerca de três meses (Lc 1:56) e então nasce João (Lc 1:57).",
+        "O pin é Ein Karem, local tradicional. A cidade não é dada no texto."
+      ]
+    },
+    {
+      "id": 3,
+      "phase": "Nascimento e Infância",
       "title": "Nascimento de Jesus",
       "location": "Belém",
       "region": "Judeia",
@@ -74,7 +112,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": 4,
       "phase": "Nascimento e Infância",
       "title": "Visita dos pastores",
       "location": "Campos de Belém (Campo dos Pastores — tradicional)",
@@ -109,7 +147,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": 5,
       "phase": "Nascimento e Infância",
       "title": "Circuncisão e apresentação no Templo",
       "location": "Jerusalém (Templo)",
@@ -146,7 +184,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": 6,
       "phase": "Nascimento e Infância",
       "title": "Visita dos Magos",
       "location": "Belém / Jerusalém",
@@ -183,7 +221,7 @@
       ]
     },
     {
-      "id": 6,
+      "id": 7,
       "phase": "Nascimento e Infância",
       "title": "Fuga para o Egito",
       "location": "Egito (local não especificado)",
@@ -219,7 +257,7 @@
       ]
     },
     {
-      "id": 7,
+      "id": 8,
       "phase": "Nascimento e Infância",
       "title": "Retorno e estabelecimento em Nazaré",
       "location": "Nazaré",
@@ -253,7 +291,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 9,
       "phase": "Nascimento e Infância",
       "title": "Jesus aos 12 anos no Templo",
       "location": "Jerusalém (Templo)",
@@ -286,7 +324,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 10,
       "phase": "Preparação",
       "title": "Ministério de João Batista",
       "location": "Deserto da Judeia / Jordão (Betânia além do Jordão)",
@@ -320,7 +358,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "phase": "Preparação",
       "title": "Batismo de Jesus",
       "location": "Rio Jordão",
@@ -354,7 +392,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 12,
       "phase": "Preparação",
       "title": "Tentação no deserto",
       "location": "Deserto",
@@ -386,7 +424,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "phase": "Início do Ministério",
       "title": "Primeiros discípulos",
       "location": "Região do Jordão",
@@ -418,7 +456,7 @@
       ],
       "approx_period": "c. 27 d.C.",
       "jewish_context": "Os primeiros seguidores vêm do círculo de João Batista. Chamam Jesus de 'Rabi' (Jo 1:38,49) e 'Messias' (Jo 1:41), 'Rei de Israel' (Jo 1:49) — expectativa judaica do Ungido de Davi. Natanael é descrito como 'verdadeiro israelita' (Jo 1:47).",
-      "historical_notes": "'Betânia além do Jordão' (Jo 1:28), na Transjordânia. Filipe, André e Pedro eram de Betsaida (Jo 1:44). Este é o primeiro encontro; o chamado definitivo para deixar as redes ocorre depois, no mar da Galileia (Mc 1:16-20; evento 19). Estes homens ainda não são 'os Doze' (Mc 3:13-19).",
+      "historical_notes": "'Betânia além do Jordão' (Jo 1:28), na Transjordânia. Filipe, André e Pedro eram de Betsaida (Jo 1:44). Este é o primeiro encontro; o chamado definitivo para deixar as redes ocorre depois, no mar da Galileia (Mc 1:16-20; evento 20). Estes homens ainda não são 'os Doze' (Mc 3:13-19).",
       "certainty": "alta (texto) / tradicional (local)",
       "review_notes": [
         "O 'outro discípulo' de Jo 1:35,40 não é nomeado; identificá-lo com João é tradição.",
@@ -426,7 +464,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 14,
       "phase": "Início do Ministério",
       "title": "Bodas de Caná",
       "location": "Caná da Galileia",
@@ -462,7 +500,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 15,
       "phase": "Início do Ministério",
       "title": "Primeira estada em Cafarnaum",
       "location": "Cafarnaum",
@@ -493,11 +531,11 @@
       "certainty": "alta",
       "review_notes": [
         "Jo 2:12 cita explicitamente 'seus irmãos' — não constavam em companions.",
-        "Jo 2:12 não é um 'ponto principal' de ministério; evento fraco, candidato a fusão com 13 ou 15 se a lista precisar de enxugamento."
+        "Jo 2:12 não é um 'ponto principal' de ministério; evento fraco, candidato a fusão com 14 ou 16 se a lista precisar de enxugamento."
       ]
     },
     {
-      "id": 15,
+      "id": 16,
       "phase": "Início do Ministério",
       "title": "Primeira purificação do Templo (segundo João)",
       "location": "Jerusalém (Templo)",
@@ -529,7 +567,7 @@
       ]
     },
     {
-      "id": 16,
+      "id": 17,
       "phase": "Início do Ministério",
       "title": "Diálogo com Nicodemos",
       "location": "Jerusalém (casa/local não especificado)",
@@ -559,7 +597,7 @@
       ]
     },
     {
-      "id": 17,
+      "id": 18,
       "phase": "Início do Ministério",
       "title": "Mulher samaritana",
       "location": "Sicar (Poço de Jacó)",
@@ -593,7 +631,7 @@
       ]
     },
     {
-      "id": 18,
+      "id": 19,
       "phase": "Ministério na Galileia",
       "title": "Rejeição em Nazaré",
       "location": "Nazaré",
@@ -625,7 +663,7 @@
       ]
     },
     {
-      "id": 19,
+      "id": 20,
       "phase": "Ministério na Galileia",
       "title": "Chamado dos pescadores",
       "location": "Mar da Galileia",
@@ -667,7 +705,7 @@
       ]
     },
     {
-      "id": 20,
+      "id": 21,
       "phase": "Ministério na Galileia",
       "title": "Cura do endemoninhado na sinagoga",
       "location": "Cafarnaum",
@@ -706,7 +744,7 @@
       ]
     },
     {
-      "id": 21,
+      "id": 22,
       "phase": "Ministério na Galileia",
       "title": "Cura da sogra de Pedro e outras curas",
       "location": "Cafarnaum",
@@ -746,7 +784,7 @@
       ]
     },
     {
-      "id": 22,
+      "id": 23,
       "phase": "Ministério na Galileia",
       "title": "Cura do leproso e do paralítico",
       "location": "Galileia (cidade não identificada) / Cafarnaum",
@@ -786,7 +824,7 @@
       ]
     },
     {
-      "id": 23,
+      "id": 24,
       "phase": "Ministério na Galileia",
       "title": "Chamado de Mateus",
       "location": "Cafarnaum",
@@ -823,7 +861,57 @@
       ]
     },
     {
-      "id": 24,
+      "id": 25,
+      "phase": "Ministério na Galileia",
+      "title": "Escolha dos Doze",
+      "location": "Monte na Galileia (não nomeado)",
+      "region": "Galileia",
+      "summary": "Jesus sobe a um monte e passa a noite em oração. Ao amanhecer, chama os discípulos, escolhe doze e lhes dá o nome de apóstolos (Lc 6:12-13). Marcos diz que os constitui para estarem com ele, para enviá-los a pregar e para terem autoridade sobre os demônios (Mc 3:13-15). Mateus registra que ele chama os doze e lhes dá autoridade sobre os espíritos imundos e para curar, e traz os nomes (Mt 10:1-4).",
+      "scriptures": [
+        "Mc 3:13-19",
+        "Lc 6:12-16",
+        "Mt 10:1-4"
+      ],
+      "characters": [
+        "Jesus",
+        "Discípulos",
+        "Simão Pedro",
+        "André",
+        "Tiago, filho de Zebedeu",
+        "João, irmão de Tiago",
+        "Filipe",
+        "Bartolomeu",
+        "Mateus (o publicano, Mt 10:3)",
+        "Tomé",
+        "Tiago, filho de Alfeu",
+        "Tadeu (Mt 10:3; Mc 3:18)",
+        "Judas, filho de Tiago (Lc 6:16)",
+        "Simão, o zelote (Lc 6:15)",
+        "Judas Iscariotes"
+      ],
+      "coordinates": {
+        "lat": 32.9005,
+        "lng": 35.54
+      },
+      "companions": [
+        "Jesus",
+        "Os Doze",
+        "Discípulos (dentre os quais escolhe os doze, Lc 6:13)"
+      ],
+      "approx_period": "c. 28 d.C.",
+      "jewish_context": "Lucas dá aos doze o nome de apóstolos (Lc 6:13). O número doze evoca as tribos de Israel; essa ligação não é dita nestes versículos (aparece depois, em Mt 19:28, fora do intervalo). A noite em oração está em Lc 6:12. 'Boanerges', 'filhos do trovão', só em Mc 3:17.",
+      "historical_notes": "O monte não é nomeado (Mc 3:13; Lc 6:12). O pin é aproximado nas colinas a oeste do mar da Galileia, sem local tradicional seguro. Mc 3:18 e Mt 10:4 trazem kananaios, traduzido 'cananeu' ou 'zelote'; Lc 6:15 diz 'zelote'. Tadeu (Mt 10:3; Mc 3:18) e 'Judas, filho de Tiago' (Lc 6:16) são nomes diferentes nas listas; identificá-los é harmonização, não texto. Bartolomeu não é identificado com Natanael (Jo 1:45) nestes versículos.",
+      "certainty": "alta (evento) / indeterminada (monte) / debatida (lugar de Mt 10)",
+      "review_notes": [
+        "ORDEM: Lucas põe a escolha imediatamente antes do sermão (Lc 6:12-17). Marcos a põe em Mc 3, antes das parábolas e da travessia do mar. Mateus traz a lista em Mt 10:1-4, no envio, depois do Sermão do Monte na ordem de Mateus. A lista adotada segue Lucas e a revisão: antes do sermão. Mt 10:5 em diante (o envio) não entra neste intervalo.",
+        "O título 'apóstolos' no resumo apoia-se em Lc 6:13. Parte dos manuscritos de Mc 3:14 também traz 'aos quais deu o nome de apóstolos'.",
+        "Alguns manuscritos de Mc 3:15 acrescentam autoridade para curar enfermidades. A cura está no texto seguro de Mt 10:1, e é a ele que o resumo a atribui.",
+        "Alguns manuscritos de Mt 10:3 trazem 'Lebeu, chamado Tadeu'. O nome usado aqui é Tadeu.",
+        "A partir deste acontecimento o arquivo pode dizer 'Os Doze'. Antes, os companheiros são os discípulos nomeados ou 'Discípulos', nunca os Doze."
+      ]
+    },
+    {
+      "id": 26,
       "phase": "Ministério na Galileia",
       "title": "Sermão do Monte",
       "location": "Monte na Galileia (tradição: Monte das Bem-aventuranças, perto de Cafarnaum)",
@@ -835,6 +923,7 @@
       ],
       "characters": [
         "Jesus",
+        "Os Doze",
         "Discípulos",
         "Multidão"
       ],
@@ -844,6 +933,7 @@
       },
       "companions": [
         "Jesus",
+        "Os Doze",
         "Discípulos",
         "Multidão"
       ],
@@ -852,11 +942,11 @@
       "historical_notes": "Mt 5:1 diz apenas 'o monte'; Lc 6:17 'lugar plano'. A localização no Monte das Bem-aventuranças (acima de Tabgha) é tradição bizantina/franciscana; a coordenada anterior (32.85, 35.5) não coincidia com nenhum local tradicional.",
       "certainty": "alta (texto) / tradicional (local) / debatida (relação Mt 5-7 × Lc 6)",
       "review_notes": [
-        "Mt 5-7 e Lc 6:17-49: mesmo sermão (adaptado) ou ensinos distintos? Debatido. Lc 6:12-16 (escolha dos Doze) antecede o sermão de Lucas e Mc 3:13-19 a antecede em Marcos: falta no arquivo o evento 'Escolha dos Doze' (ver sugestões)."
+        "Mt 5-7 e Lc 6:17-49: mesmo sermão (adaptado) ou ensinos distintos? Debatido. Lc 6:17 'descendo com eles' liga o sermão aos doze escolhidos no acontecimento anterior (Lc 6:12-16). Há também 'grande multidão de discípulos' (Lc 6:17): 'Os Doze' não esgota os ouvintes."
       ]
     },
     {
-      "id": 25,
+      "id": 27,
       "phase": "Ministério na Galileia",
       "title": "Cura do servo do centurião",
       "location": "Cafarnaum",
@@ -891,7 +981,7 @@
       ]
     },
     {
-      "id": 26,
+      "id": 28,
       "phase": "Ministério na Galileia",
       "title": "Ressurreição do filho da viúva",
       "location": "Naim",
@@ -923,7 +1013,7 @@
       "review_notes": []
     },
     {
-      "id": 27,
+      "id": 29,
       "phase": "Ministério na Galileia",
       "title": "Tempestade acalmada e gadareno",
       "location": "Mar da Galileia / Decápolis",
@@ -958,7 +1048,49 @@
       ]
     },
     {
-      "id": 28,
+      "id": 30,
+      "phase": "Ministério na Galileia",
+      "title": "Morte de João Batista",
+      "location": "Prisão de João (local não nomeado nos Evangelhos; tradição: Maquero)",
+      "region": "Pereia",
+      "summary": "Herodes prende João por causa de Herodias, mulher de seu irmão Filipe, porque João dizia que não lhe era lícito tê-la. Num banquete de aniversário, a filha de Herodias pede a cabeça de João, e ele é degolado na prisão. Os discípulos de João sepultam o corpo e, em Mateus, vão contar a Jesus. Lucas registra a prisão, não o banquete nem a morte.",
+      "scriptures": [
+        "Mc 6:14-29",
+        "Mt 14:1-12",
+        "Lc 3:19-20"
+      ],
+      "characters": [
+        "João Batista",
+        "Herodes",
+        "Herodias",
+        "A filha de Herodias",
+        "Discípulos de João",
+        "Convidados do banquete",
+        "Jesus (avisado, Mt 14:12)"
+      ],
+      "coordinates": {
+        "lat": 31.5672,
+        "lng": 35.624
+      },
+      "companions": [
+        "João Batista",
+        "Herodes",
+        "Herodias",
+        "A filha de Herodias",
+        "Discípulos de João (recolhem o corpo)"
+      ],
+      "approx_period": "c. 28–29 d.C. (narrada antes da multiplicação dos pães)",
+      "jewish_context": "João repreende Herodes por ter a mulher de seu irmão (Mc 6:17-18; Mt 14:3-4). Herodes teme a multidão, que tem João por profeta (Mt 14:5); em Marcos, teme João e o considera justo e santo (Mc 6:20). Marcos chama Herodes de rei (Mc 6:14); Mateus e Lucas, de tetrarca (Mt 14:1; Lc 3:19).",
+      "historical_notes": "Os Evangelhos não nomeiam a prisão nem a região. Josefo (Antiguidades 18.116-119) situa a morte de João em Maquero, fortaleza na Pereia de Antipas, a leste do mar Morto: contexto histórico, não versículo. O nome Salomé não está nos Evangelhos. O texto diz 'filha de Herodias' (Mt 14:6; Mc 6:22). Alguns manuscritos de Mc 6:22 trazem 'a sua filha Herodias'. 'Até metade do meu reino' está em Mc 6:23; Mateus diz 'o que pedisse' (Mt 14:7). O pin é Maquero, rotulado como tradição.",
+      "certainty": "alta (evento) / tradicional (Maquero) / debatida (momento)",
+      "review_notes": [
+        "ORDEM: Mc 6:14-29 é um retrospecto, quando Herodes ouve falar de Jesus. Mt 14:12 termina com os discípulos indo contar a Jesus; a retirada de Jesus está em Mt 14:13, já na multiplicação. Lucas só narra a prisão (Lc 3:19-20) e a coloca antes do batismo no seu evangelho (Lc 3:21). A morte fica aqui, antes da multiplicação, como em Mateus e Marcos e na revisão.",
+        "Jesus não está na prisão. Mt 14:12 só diz que os discípulos de João foram contar-lhe.",
+        "Não se usa o nome Salomé: não está nos quatro Evangelhos."
+      ]
+    },
+    {
+      "id": 31,
       "phase": "Ministério na Galileia",
       "title": "Multiplicação dos pães (5.000)",
       "location": "Região de Betsaida (lugar deserto)",
@@ -972,7 +1104,7 @@
       ],
       "characters": [
         "Jesus",
-        "Discípulos",
+        "Os Doze",
         "Multidão",
         "Menino com cinco pães (Jo 6:9)"
       ],
@@ -982,7 +1114,7 @@
       },
       "companions": [
         "Jesus",
-        "Discípulos",
+        "Os Doze",
         "Multidão"
       ],
       "approx_period": "c. 29 d.C. (Páscoa próxima, Jo 6:4)",
@@ -991,11 +1123,11 @@
       "certainty": "alta (evento) / debatida (local exato)",
       "review_notes": [
         "Único milagre narrado pelos quatro Evangelhos.",
-        "Mt 14:13 vem logo depois da morte de João Batista (Mt 14:1-12; Mc 6:14-29) — evento ausente (ver sugestões)."
+        "Mt 14:13 vem logo depois da morte de João Batista, narrada no acontecimento anterior. Lc 9:12 nomeia 'os doze'; Mc 6:30, 'os apóstolos'."
       ]
     },
     {
-      "id": 29,
+      "id": 32,
       "phase": "Ministério na Galileia",
       "title": "Andar sobre as águas",
       "location": "Mar da Galileia",
@@ -1029,7 +1161,47 @@
       ]
     },
     {
-      "id": 30,
+      "id": 33,
+      "phase": "Ministério na Galileia",
+      "title": "Pão da Vida (discurso em Cafarnaum)",
+      "location": "Cafarnaum (sinagoga)",
+      "region": "Galileia",
+      "summary": "No dia seguinte, a multidão encontra Jesus em Cafarnaum. Na sinagoga ele diz: 'Eu sou o pão da vida', e fala em comer a sua carne e beber o seu sangue. Muitos discípulos se retiram. Pedro diz que ele tem palavras de vida eterna, e Jesus afirma que um dos doze é um diabo — Judas Iscariotes.",
+      "scriptures": [
+        "Jo 6:22-71"
+      ],
+      "characters": [
+        "Jesus",
+        "Multidão",
+        "Discípulos",
+        "Os Doze",
+        "Pedro",
+        "Judas Iscariotes"
+      ],
+      "coordinates": {
+        "lat": 32.8809,
+        "lng": 35.575
+      },
+      "companions": [
+        "Jesus",
+        "Multidão",
+        "Discípulos",
+        "Os Doze",
+        "Pedro",
+        "Judas Iscariotes"
+      ],
+      "approx_period": "c. 29 d.C. (no dia seguinte à multiplicação, Jo 6:22)",
+      "jewish_context": "A multidão cita o maná (Jo 6:31). Jesus diz que o Pai dá o verdadeiro pão do céu e: 'Eu sou o pão da vida' (Jo 6:32-35). O discurso é na sinagoga, enquanto ensinava em Cafarnaum (Jo 6:59). Jo 6:66 separa muitos discípulos dos doze, que permanecem (Jo 6:67-69).",
+      "historical_notes": "A sinagoga de calcário hoje visível em Cafarnaum é dos séculos IV–V, sobre piso anterior. O texto só diz 'sinagoga, em Cafarnaum' (Jo 6:59). O pin é o da cidade, o mesmo dos outros acontecimentos em Cafarnaum. Judas é 'filho de Simão Iscariotes' (Jo 6:71).",
+      "certainty": "alta",
+      "review_notes": [
+        "Jo 6:22 'no dia seguinte' liga o discurso à multiplicação e à caminhada sobre o mar (Jo 6:16-21).",
+        "As palavras de Pedro aqui (Jo 6:68-69) não são a confissão em Cesareia de Filipe (Mt 16:16).",
+        "Jo 6:70-71: 'um de vós é um diabo', e João identifica Judas, um dos doze."
+      ]
+    },
+    {
+      "id": 34,
       "phase": "Ministério na Galileia",
       "title": "Confissão de Pedro",
       "location": "Cesareia de Filipe",
@@ -1063,7 +1235,7 @@
       ]
     },
     {
-      "id": 31,
+      "id": 35,
       "phase": "Ministério na Galileia",
       "title": "Transfiguração",
       "location": "Monte alto (tradição: Tabor; alternativa: Hermon)",
@@ -1102,7 +1274,7 @@
       ]
     },
     {
-      "id": 32,
+      "id": 36,
       "phase": "Caminho para Jerusalém",
       "title": "Jesus determina ir a Jerusalém",
       "location": "Aldeia samaritana (não nomeada), na estrada da Galileia para Jerusalém",
@@ -1135,7 +1307,7 @@
       ]
     },
     {
-      "id": 33,
+      "id": 37,
       "phase": "Caminho para Jerusalém",
       "title": "Maria e Marta",
       "location": "Betânia (identificação de Jo 11:1; Lc não nomeia a aldeia)",
@@ -1168,7 +1340,7 @@
       ]
     },
     {
-      "id": 34,
+      "id": 38,
       "phase": "Caminho para Jerusalém",
       "title": "Festa dos Tabernáculos",
       "location": "Jerusalém (Templo)",
@@ -1201,7 +1373,7 @@
       ]
     },
     {
-      "id": 35,
+      "id": 39,
       "phase": "Caminho para Jerusalém",
       "title": "Cura do cego de nascença",
       "location": "Jerusalém (Tanque de Siloé)",
@@ -1225,16 +1397,49 @@
         "Jesus",
         "Discípulos"
       ],
-      "approx_period": "c. 29 d.C. (continuação da Festa, Jo 9:1; 10:22)",
+      "approx_period": "c. 29 d.C. (depois dos Tabernáculos; a Dedicação, Jo 10:22, é outra festa)",
       "jewish_context": "A pergunta dos discípulos sobre pecado e cegueira (Jo 9:2). O fato ocorre em sábado (Jo 9:14); a mistura de lodo é entendida como trabalho proibido (leitura baseada em fontes rabínicas posteriores). Expulsão da sinagoga (Jo 9:22,34) — se corresponde ao século I ou a uma situação posterior é debatido entre estudiosos.",
       "historical_notes": "Tanque de Siloé (Jo 9:7; Is 8:6): o grande tanque de peregrinos do Segundo Templo, com escadarias, foi identificado em 2004–2005 na Cidade de Davi; abastecido pela fonte do Giom por túnel de Ezequias.",
       "certainty": "alta",
       "review_notes": [
-        "Jo 9:1 'ao passar' segue Jo 8; momento exato (ainda na festa?) é incerto."
+        "Jo 9:1 'ao passar' segue Jo 8; momento exato (ainda na festa dos Tabernáculos?) é incerto.",
+        "Jo 10:22 não continua a mesma festa. A Festa da Dedicação é o acontecimento seguinte, no inverno."
       ]
     },
     {
-      "id": 36,
+      "id": 40,
+      "phase": "Caminho para Jerusalém",
+      "title": "Festa da Dedicação (Hanucá)",
+      "location": "Jerusalém (Pórtico de Salomão, no Templo)",
+      "region": "Judeia",
+      "summary": "Na Festa da Dedicação, no inverno, Jesus caminha no Pórtico de Salomão. Os judeus perguntam se ele é o Cristo. Ele diz que ele e o Pai são um. Pegam pedras para o apedrejar, acusando-o de blasfêmia, e tentam prendê-lo, mas ele escapa.",
+      "scriptures": [
+        "Jo 10:22-39"
+      ],
+      "characters": [
+        "Jesus",
+        "Judeus no Templo"
+      ],
+      "coordinates": {
+        "lat": 31.7781,
+        "lng": 35.2354
+      },
+      "companions": [
+        "Jesus",
+        "Judeus no Templo"
+      ],
+      "approx_period": "c. dez. 29 d.C. (inverno, Jo 10:22; ano aproximado)",
+      "jewish_context": "João chama a festa de 'Festa da Dedicação' e diz que era inverno (Jo 10:22). O nome Hanucá e a rededicação do templo em 164 a.C. vêm de 1 Macabeus 4 e de Josefo, não do Evangelho: contexto, não texto de João. A acusação é: 'sendo tu homem, te fazes Deus' (Jo 10:33). Jesus cita 'sois deuses' (Jo 10:34; Sl 82:6).",
+      "historical_notes": "Inverno: mês de Quisleu, por volta de dezembro. Na cronologia adotada (crucificação em nisã de 30), a festa cai em dezembro de 29 — ano aproximado. O Pórtico de Salomão era a colunata oriental do pátio do Templo; o pin é o do Templo, não uma pedra identificada. Jo 10:40-42 (Jesus vai para além do Jordão) fica fora do intervalo.",
+      "certainty": "alta (texto) / aproximada (ano)",
+      "review_notes": [
+        "Única menção da Festa da Dedicação nos Evangelhos (Jo 10:22).",
+        "Jo 10:22 não continua a festa dos Tabernáculos (Jo 7). A cura do cego (Jo 9) fica antes; esta festa é posterior e no inverno.",
+        "'Hanucá' no título é o nome posterior da festa. O versículo diz 'Festa da Dedicação'."
+      ]
+    },
+    {
+      "id": 41,
       "phase": "Caminho para Jerusalém",
       "title": "Ressurreição de Lázaro",
       "location": "Betânia",
@@ -1271,7 +1476,7 @@
       ]
     },
     {
-      "id": 37,
+      "id": 42,
       "phase": "Caminho para Jerusalém",
       "title": "Bartimeu e Zaqueu",
       "location": "Jericó",
@@ -1310,7 +1515,53 @@
       ]
     },
     {
-      "id": 38,
+      "id": 43,
+      "phase": "Semana da Paixão",
+      "title": "Unção em Betânia",
+      "location": "Betânia",
+      "region": "Judeia",
+      "summary": "Seis dias antes da Páscoa, em Betânia, dão uma ceia a Jesus: Marta serve, Lázaro está à mesa, e Maria unge os pés de Jesus com nardo puro e enxuga-os com os cabelos. Judas pergunta por que o perfume não foi vendido por trezentos denários (Jo 12:1-8). Mateus e Marcos narram, na casa de Simão, o leproso, uma mulher que derrama perfume sobre a cabeça de Jesus; Jesus diz que ela o preparou para a sepultura (Mt 26:6-13; Mc 14:3-9).",
+      "scriptures": [
+        "Jo 12:1-8",
+        "Mt 26:6-13",
+        "Mc 14:3-9"
+      ],
+      "characters": [
+        "Jesus",
+        "Maria (Jo 12:3)",
+        "Marta",
+        "Lázaro",
+        "Judas Iscariotes",
+        "Uma mulher (Mt 26:7; Mc 14:3)",
+        "Simão, o leproso",
+        "Discípulos"
+      ],
+      "coordinates": {
+        "lat": 31.7717,
+        "lng": 35.2603
+      },
+      "companions": [
+        "Jesus",
+        "Maria (Jo 12:3)",
+        "Marta",
+        "Lázaro",
+        "Judas Iscariotes",
+        "Uma mulher (Mt 26:7; Mc 14:3)",
+        "Simão, o leproso",
+        "Discípulos (Mt 26:8)"
+      ],
+      "approx_period": "c. 30 d.C. (seis dias antes da Páscoa, Jo 12:1)",
+      "jewish_context": "O perfume é nardo puro, de muito preço (Jo 12:3; Mc 14:3). Judas fala em trezentos denários (Jo 12:5; Mc 14:5 diz 'mais de trezentos'). O denário como diária está em Mt 20:2, fora deste intervalo: a leitura 'cerca de um ano' não está nestes versículos. Jesus liga o gesto à sua sepultura (Jo 12:7; Mt 26:12; Mc 14:8). Só João diz que Judas guardava a bolsa e furtava (Jo 12:6).",
+      "historical_notes": "Betânia é a aldeia de Lázaro (Jo 12:1). João nomeia Maria, Marta e Lázaro e diz que Maria unge os pés. Mateus e Marcos não nomeiam a mulher: ela unge a cabeça, na casa de Simão, o leproso. O texto não diz que essa mulher é Maria, nem quem é Simão. Lc 7:36-50 é outra cena — uma pecadora, na casa de um fariseu chamado Simão — e não entra neste acontecimento.",
+      "certainty": "alta (relatos) / debatida (um episódio ou dois; o momento)",
+      "review_notes": [
+        "ORDEM ADOTADA: antes da entrada em Jerusalém, seguindo João. Jo 12:1 é 'seis dias antes da Páscoa'; Jo 12:12, 'no dia seguinte', é a entrada.",
+        "DEBATE: Mt 26:2 e Mc 14:1 situam o relato quando faltavam dois dias para a Páscoa, depois dos dias no Templo. Pode ser o mesmo episódio narrado noutro ponto, ou outro. Pés (João) e cabeça (Mt/Mc) também diferem. Não se fundem os detalhes no resumo.",
+        "Lc 7:36-50 não é citado: mulher, anfitrião e momento são outros."
+      ]
+    },
+    {
+      "id": 44,
       "phase": "Semana da Paixão",
       "title": "Entrada triunfal",
       "location": "De Betfagé ao Templo (Jerusalém)",
@@ -1342,12 +1593,12 @@
       "historical_notes": "Cena no Monte das Oliveiras, com Betfagé e Betânia (Mc 11:1). Jerusalém na Páscoa estava lotada de peregrinos sob a vigilância de Pilatos. O dia da semana (domingo) é tradição baseada em Jo 12:1,12; Mt/Mc/Lc não dão o dia.",
       "certainty": "alta (evento) / tradicional (dia)",
       "review_notes": [
-        "ORDEM: Jo 12:1-8 (unção em Betânia, 'seis dias antes da Páscoa') antecede a entrada; Mt 26:6-13/Mc 14:3-9 a situam depois, junto à conspiração — muitos consideram a mesma unção narrada em outro ponto; evento ausente (ver sugestões).",
+        "ORDEM: Jo 12:1-8 (unção em Betânia, 'seis dias antes da Páscoa') antecede a entrada e está no acontecimento anterior; Mt 26:6-13/Mc 14:3-9 a situam depois, junto à conspiração — muitos consideram a mesma unção narrada em outro ponto.",
         "A coordenada é a do Templo; o percurso foi Betfagé/Monte das Oliveiras → Jerusalém."
       ]
     },
     {
-      "id": 39,
+      "id": 45,
       "phase": "Semana da Paixão",
       "title": "Purificação do Templo (Sinóticos)",
       "location": "Jerusalém (Templo)",
@@ -1379,11 +1630,11 @@
       "certainty": "alta (evento) / debatida (relação com Jo 2)",
       "review_notes": [
         "ORDEM: Mt 21:12 e Lc 19:45 colocam a purificação no dia da entrada; Mc 11:11-19 a coloca no dia seguinte, após a figueira (Mc 11:12-14; Mt 21:18-22).",
-        "Evento 15 (Jo 2) e este: uma ou duas purificações? Ver evento 15."
+        "Evento 16 (Jo 2) e este: uma ou duas purificações? Ver evento 16."
       ]
     },
     {
-      "id": 40,
+      "id": 46,
       "phase": "Semana da Paixão",
       "title": "Ensinos no Templo",
       "location": "Jerusalém (Templo) e Monte das Oliveiras (discurso escatológico)",
@@ -1421,7 +1672,7 @@
       ]
     },
     {
-      "id": 41,
+      "id": 47,
       "phase": "Semana da Paixão",
       "title": "Última Ceia",
       "location": "Jerusalém (sala superior; tradição: Cenáculo, Monte Sião)",
@@ -1457,7 +1708,7 @@
       ]
     },
     {
-      "id": 42,
+      "id": 48,
       "phase": "Semana da Paixão",
       "title": "Getsêmani",
       "location": "Monte das Oliveiras (Getsêmani)",
@@ -1499,7 +1750,50 @@
       ]
     },
     {
-      "id": 43,
+      "id": 49,
+      "phase": "Semana da Paixão",
+      "title": "Negações de Pedro",
+      "location": "Jerusalém (pátio do sumo sacerdote; tradição: Gallicantu)",
+      "region": "Judeia",
+      "summary": "No pátio da casa do sumo sacerdote, Pedro nega três vezes conhecer Jesus. O galo canta, Pedro se lembra da palavra de Jesus e chora. João narra as negações junto à porta e junto ao fogo, e um parente de Malco o reconhece.",
+      "scriptures": [
+        "Mt 26:69-75",
+        "Mc 14:66-72",
+        "Lc 22:54-62",
+        "Jo 18:15-18",
+        "Jo 18:25-27"
+      ],
+      "characters": [
+        "Pedro",
+        "Jesus",
+        "Uma criada",
+        "Servos e oficiais",
+        "Outro discípulo (não nomeado, Jo 18:15)",
+        "Parente de Malco (Jo 18:26)"
+      ],
+      "coordinates": {
+        "lat": 31.7714,
+        "lng": 35.2318
+      },
+      "companions": [
+        "Pedro",
+        "Jesus (Lc 22:61: o Senhor volta-se e olha para Pedro)",
+        "Outro discípulo (não nomeado, Jo 18:15)",
+        "Criados e servos do sumo sacerdote"
+      ],
+      "approx_period": "c. 30 d.C. (noite de quinta para sexta)",
+      "jewish_context": "O pátio da casa do sumo sacerdote tem um fogo, porque fazia frio (Jo 18:18; Lc 22:55). Uma criada e os que estão ali reconhecem Pedro como galileu pela fala (Mt 26:73; Mc 14:70; Lc 22:59). Em Lucas, enquanto Pedro ainda fala, o galo canta e o Senhor volta-se e olha para ele (Lc 22:60-61) — só Lucas narra esse olhar.",
+      "historical_notes": "O texto não dá o endereço. A Igreja de São Pedro em Gallicantu, na encosta leste do monte Sião, é local tradicional do pátio; a identificação é debatida. O outro discípulo que faz Pedro entrar (Jo 18:15-16) não é nomeado; chamá-lo João é tradição e não está no texto. O parente de Malco (Jo 18:26) liga a cena ao Getsêmani (Jo 18:10).",
+      "certainty": "alta (evento) / tradicional (local) / debatida (lugar na ordem)",
+      "review_notes": [
+        "ORDEM ADOTADA: logo após o Getsêmani e antes do bloco dos julgamentos. Lc 22:54-62 narra as três negações antes do Sinédrio ao amanhecer (Lc 22:66). Jo 18:15-18 começa quando Pedro segue Jesus até o pátio, logo após a prisão.",
+        "DEBATE: Mateus e Marcos contam o interrogatório noturno (Mt 26:57-68; Mc 14:53-65) e só depois as negações, ainda antes da manhã (Mt 27:1; Mc 15:1). O acontecimento 'Julgamentos' reúne a noite e a manhã até a sentença. Esta ficha marca o pátio; não afirma que as negações sejam depois de Pilatos.",
+        "Marcos registra o segundo canto do galo (Mc 14:72). Mateus, Lucas e João narram o canto sem dizer 'a segunda vez'.",
+        "Jo 18:19-24 (Jesus diante de Anás, entre a primeira negação e as outras) permanece no acontecimento dos julgamentos. Por isso as citações de João aqui são 18:15-18 e 18:25-27, não o bloco contínuo 18:15-27."
+      ]
+    },
+    {
+      "id": 50,
       "phase": "Semana da Paixão",
       "title": "Julgamentos",
       "location": "Jerusalém",
@@ -1534,12 +1828,12 @@
       "historical_notes": "Pilatos: prefeito da Judeia (26–36 d.C.), atestado por Josefo, Tácito (Anais 15.44) e pela inscrição de Cesareia Marítima. Caifás: sumo sacerdote c. 18–36 d.C.; Anás, ex-sumo sacerdote (6–15 d.C.) e sogro de Caifás (Jo 18:13). Herodes Antipas: tetrarca (não 'rei') da Galileia e Pereia (4 a.C.–39 d.C.) — só Lc 23:6-12 narra seu encontro. O Pretório: palácio de Herodes ou Fortaleza Antônia (debatido). Pin no Templo é aproximado.",
       "certainty": "alta (evento) / debatida (locais dos julgamentos)",
       "review_notes": [
-        "Sequência: Anás (Jo 18:13) → Caifás (Jo 18:24; Mt 26:57) → Sinédrio ao amanhecer (Lc 22:66; Mc 15:1) → Pilatos → Herodes (só Lc) → Pilatos → Barrabás → açoites → sentença. As negações de Pedro (Mt 26:69-75) ocorrem no pátio durante os julgamentos.",
+        "Sequência: Anás (Jo 18:13) → Caifás (Jo 18:24; Mt 26:57) → Sinédrio ao amanhecer (Lc 22:66; Mc 15:1) → Pilatos → Herodes (só Lc) → Pilatos → Barrabás → açoites → sentença. As negações de Pedro estão no acontecimento anterior: no pátio, durante a noite, antes de Jesus ser enviado a Pilatos de manhã (Mt 27:1-2).",
         "Herodes aqui é Antipas; não confundir com Herodes o Grande."
       ]
     },
     {
-      "id": 44,
+      "id": 51,
       "phase": "Semana da Paixão",
       "title": "Crucificação",
       "location": "Gólgota (Calvário)",
@@ -1586,7 +1880,7 @@
       ]
     },
     {
-      "id": 45,
+      "id": 52,
       "phase": "Semana da Paixão",
       "title": "Sepultamento",
       "location": "Túmulo de José de Arimateia, em jardim perto do Gólgota",
@@ -1620,22 +1914,21 @@
       "historical_notes": "Pilatos permitiu a entrega do corpo (Mc 15:43-45). Josefo (Guerra 4.317) menciona sepultar os crucificados antes do pôr do sol, em harmonia com a prática judaica. Local tradicional: Edícula do Santo Sepulcro. A guarda do túmulo (Mt 27:62-66) só aparece em Mateus.",
       "certainty": "alta (evento) / tradicional (local)",
       "review_notes": [
-        "Mt 27:62-66 (guarda) não incluído no intervalo; ver evento 46."
+        "Mt 27:62-66 (guarda) não incluído no intervalo; ver evento 53."
       ]
     },
     {
-      "id": 46,
+      "id": 53,
       "phase": "Ressurreição e Ascensão",
       "title": "Túmulo vazio",
       "location": "Jerusalém (túmulo)",
       "region": "Judeia",
-      "summary": "As mulheres encontram o túmulo vazio e ouvem os anjos; Pedro e o outro discípulo correm ao túmulo; Jesus aparece a Maria Madalena.",
+      "summary": "As mulheres encontram o túmulo vazio e ouvem que Jesus ressuscitou; Pedro e o outro discípulo correm ao túmulo.",
       "scriptures": [
-        "Mt 28:1-10",
+        "Mt 28:1-8",
         "Mc 16:1-8",
         "Lc 24:1-12",
-        "Jo 20:1-10",
-        "Jo 20:11-18"
+        "Jo 20:1-10"
       ],
       "characters": [
         "Maria Madalena",
@@ -1645,8 +1938,7 @@
         "Outras mulheres",
         "Anjos",
         "Pedro",
-        "O discípulo a quem Jesus amava",
-        "Jesus (ressuscitado)"
+        "O discípulo a quem Jesus amava"
       ],
       "coordinates": {
         "lat": 31.7785,
@@ -1656,21 +1948,58 @@
         "Maria Madalena",
         "Outras mulheres",
         "Pedro",
-        "O outro discípulo (tradicionalmente João)",
-        "Jesus (ressuscitado, Jo 20:14-17; Mt 28:9-10)"
+        "O outro discípulo (tradicionalmente João)"
       ],
       "approx_period": "c. 30 d.C. (domingo, primeiro dia da semana)",
       "jewish_context": "Domingo, 'primeiro dia da semana', passado o sábado (Mc 16:1-2). As mulheres levam aromas para ungir o corpo (Mc 16:1; Lc 24:1), porque a unção não pôde ser feita na pressa do sepultamento.",
       "historical_notes": "Túmulo escavado na rocha com pedra rolante. Mulheres como primeiras testemunhas: dado considerado marcante pelos estudiosos, dado o peso limitado do testemunho feminino em tribunal na época. A guarda do túmulo e o suborno (Mt 27:62-66; 28:11-15) são só de Mateus.",
       "certainty": "alta (evento) / debatida (harmonização dos relatos)",
       "review_notes": [
-        "As narrativas diferem: número de mulheres, de anjos (um em Mt; 'um jovem' em Mc; dois em Lc/Jo) e momento — normalmente harmonizadas como grupos distintos ou relatos complementares.",
+        "As narrativas diferem: número de mulheres, de anjos (um em Mt 28:2; 'um jovem' em Mc 16:5; dois em Lc 24:4) e momento — normalmente harmonizadas como grupos distintos ou relatos complementares. Jo 20:1-10 não narra anjos.",
         "Mc 16:9-20 (final longo) não consta nos manuscritos mais antigos; não foi incluído.",
-        "Jo 20:11-18 adicionado: a primeira aparição a Maria Madalena justifica 'Jesus (ressuscitado)' em companions (Mt 28:9-10)."
+        "Jo 20:11-18 e Mt 28:9-10 passaram ao acontecimento seguinte, a aparição a Maria Madalena. Por isso Jesus ressuscitado não está entre os companheiros da descoberta do túmulo."
       ]
     },
     {
-      "id": 47,
+      "id": 54,
+      "phase": "Ressurreição e Ascensão",
+      "title": "Aparição a Maria Madalena",
+      "location": "Jerusalém (túmulo)",
+      "region": "Judeia",
+      "summary": "Maria Madalena, chorando junto ao túmulo, vê dois anjos e depois Jesus, a quem toma por jardineiro. Ele a chama pelo nome; ela diz 'Raboni' e vai anunciar aos discípulos: 'Vi o Senhor' (Jo 20:11-18). Mateus narra que Jesus vem ao encontro das mulheres no caminho; elas lhe abraçam os pés e o adoram, e ele manda avisar os irmãos que vão à Galileia (Mt 28:9-10).",
+      "scriptures": [
+        "Jo 20:11-18",
+        "Mt 28:9-10"
+      ],
+      "characters": [
+        "Jesus (ressuscitado)",
+        "Maria Madalena",
+        "As mulheres (Mt 28:9)",
+        "Dois anjos (Jo 20:12)",
+        "Discípulos (avisados, Jo 20:18)"
+      ],
+      "coordinates": {
+        "lat": 31.7785,
+        "lng": 35.2296
+      },
+      "companions": [
+        "Jesus (ressuscitado)",
+        "Maria Madalena",
+        "As mulheres (Mt 28:9)",
+        "Dois anjos (Jo 20:12)"
+      ],
+      "approx_period": "c. 30 d.C. (domingo de manhã, primeiro dia da semana)",
+      "jewish_context": "É o primeiro dia da semana, de manhã, depois do túmulo vazio. Maria chama Jesus de 'Raboni', e João traduz 'Mestre' (Jo 20:16). Em Mateus, as mulheres abraçam os pés de Jesus e o adoram (Mt 28:9). Jesus fala em subir para o Pai (Jo 20:17) e em que os irmãos vão à Galileia (Mt 28:10).",
+      "historical_notes": "O pin é o do túmulo, o mesmo do sepultamento; o local exato é o tradicional (Santo Sepulcro). João narra Maria Madalena junto ao túmulo. Mateus narra Jesus encontrando 'as mulheres' no caminho (Mt 28:8-10): pelo Mt 28:1, são Maria Madalena e a outra Maria. O resumo não trata os dois relatos como uma só cena.",
+      "certainty": "alta (relatos) / debatida (se são o mesmo encontro) / tradicional (local do túmulo)",
+      "review_notes": [
+        "DEBATE: Jo 20:11-18 é Maria junto ao túmulo, depois que Pedro e o outro discípulo saíram (Jo 20:10). Mt 28:9-10 é Jesus saindo ao encontro das mulheres, já a caminho. Podem ser o mesmo encontro ou dois. Não se afirma que 'a outra Maria' estivesse na cena de João.",
+        "Estes versículos estavam dentro do túmulo vazio. Passam para este acontecimento, e o túmulo vazio fica com a descoberta (Mt 28:1-8; Mc 16:1-8; Lc 24:1-12; Jo 20:1-10).",
+        "Mc 16:9-11 pertence ao final longo de Marcos, textualmente disputado, e não é usado. Lucas não narra esta aparição junto ao túmulo."
+      ]
+    },
+    {
+      "id": 55,
       "phase": "Ressurreição e Ascensão",
       "title": "Caminho de Emaús",
       "location": "Estrada de Jerusalém a Emaús (60 estádios)",
@@ -1702,7 +2031,7 @@
       ]
     },
     {
-      "id": 48,
+      "id": 56,
       "phase": "Ressurreição e Ascensão",
       "title": "Aparições em Jerusalém",
       "location": "Jerusalém (casa não especificada; tradição: Cenáculo)",
@@ -1738,7 +2067,7 @@
       ]
     },
     {
-      "id": 49,
+      "id": 57,
       "phase": "Ressurreição e Ascensão",
       "title": "Aparição na Galileia",
       "location": "Mar da Galileia (Tiberíades) e monte na Galileia",
@@ -1781,7 +2110,7 @@
       ]
     },
     {
-      "id": 50,
+      "id": 58,
       "phase": "Ressurreição e Ascensão",
       "title": "Ascensão",
       "location": "Monte das Oliveiras (perto de Betânia)",
@@ -1811,7 +2140,7 @@
       "review_notes": [
         "At 1:9-12 é de Lucas (volume 2), não dos quatro Evangelhos; incluído como paralelo necessário, deve ser rotulado como 'Atos'.",
         "Mc 16:19 (final longo) disputado.",
-        "A coordenada anterior coincidia com a do Getsêmani (evento 42)."
+        "A coordenada anterior coincidia com a do Getsêmani (evento 48)."
       ]
     }
   ],
@@ -1825,50 +2154,66 @@
       {
         "title": "Escolha dos Doze",
         "scriptures": "Mc 3:13-19; Lc 6:12-16; Mt 10:1-4",
-        "placement": "Galileia, monte (antes do Sermão, entre eventos 23 e 24)",
-        "reason": "Essencial: o arquivo usa 'Os Doze' (eventos 38-42) sem nunca instituí-los; a regra 'Doze só após Mc 3/Lc 6' fica sem marco."
+        "placement": "Galileia, monte não nomeado — acontecimento 25, antes do Sermão do Monte. Mt 10 fica noutro ponto da ordem de Mateus.",
+        "reason": "Essencial: o arquivo usa 'Os Doze' (eventos 38-42) sem nunca instituí-los; a regra 'Doze só após Mc 3/Lc 6' fica sem marco.",
+        "added": true,
+        "event_id": 25
       },
       {
         "title": "Morte de João Batista",
         "scriptures": "Mc 6:14-29; Mt 14:1-12; Lc 3:19-20",
-        "placement": "Maquero (tradição; Josefo, Ant. 18.119) — antes do evento 28",
-        "reason": "Explica a retirada de Jesus (Mt 14:13) e introduz Antipas; mostra o domínio herodiano."
+        "placement": "Maquero (tradição; Josefo, Ant. 18.119) — acontecimento 30, antes da multiplicação. Lucas só narra a prisão, e antes do batismo.",
+        "reason": "Explica a retirada de Jesus (Mt 14:13) e introduz Antipas; mostra o domínio herodiano.",
+        "added": true,
+        "event_id": 30
       },
       {
         "title": "Pão da Vida (discurso em Cafarnaum)",
         "scriptures": "Jo 6:22-71",
-        "placement": "Cafarnaum, sinagoga (após evento 29)",
-        "reason": "Continuação do sinal dos pães; ponto de divisão entre discípulos (Jo 6:66)."
+        "placement": "Cafarnaum, sinagoga — acontecimento 33, no dia seguinte a andar sobre as águas.",
+        "reason": "Continuação do sinal dos pães; ponto de divisão entre discípulos (Jo 6:66).",
+        "added": true,
+        "event_id": 33
       },
       {
         "title": "Festa da Dedicação (Hanucá)",
         "scriptures": "Jo 10:22-39",
-        "placement": "Jerusalém, Pórtico de Salomão (após evento 35)",
-        "reason": "Única referência bíblica à Hanucá; contexto judaico forte (inverno, c. dez/29)."
+        "placement": "Jerusalém, Pórtico de Salomão — acontecimento 40, depois da cura do cego e antes de Lázaro.",
+        "reason": "Única referência bíblica à Hanucá; contexto judaico forte (inverno, c. dez/29).",
+        "added": true,
+        "event_id": 40
       },
       {
         "title": "Unção em Betânia",
         "scriptures": "Jo 12:1-8; Mt 26:6-13; Mc 14:3-9",
-        "placement": "Betânia (entre eventos 37 e 38)",
-        "reason": "Seis dias antes da Páscoa; liga Lázaro à Paixão."
+        "placement": "Betânia — acontecimento 43, antes da entrada, seguindo João. Mateus e Marcos situam o relato dois dias antes da Páscoa.",
+        "reason": "Seis dias antes da Páscoa; liga Lázaro à Paixão.",
+        "added": true,
+        "event_id": 43
       },
       {
         "title": "Negações de Pedro",
         "scriptures": "Mt 26:69-75; Mc 14:66-72; Lc 22:54-62; Jo 18:15-27",
-        "placement": "Jerusalém, pátio do sumo sacerdote (dentro do evento 43)",
-        "reason": "Pode ser fundido ao 43 como subponto; essencial para Jo 21:15-17."
+        "placement": "Jerusalém, pátio do sumo sacerdote — acontecimento 49, após o Getsêmani e antes dos julgamentos. A posição na lista é debatida.",
+        "reason": "Pode ser fundido ao 43 como subponto; essencial para Jo 21:15-17.",
+        "added": true,
+        "event_id": 49
       },
       {
         "title": "Aparição a Maria Madalena",
         "scriptures": "Jo 20:11-18; Mt 28:9-10",
-        "placement": "Túmulo (já incorporada ao evento 46)",
-        "reason": "Sem evento separado necessário; resolvido no 46."
+        "placement": "Túmulo — acontecimento 54, depois do túmulo vazio. Jo 20:11-18 e Mt 28:9-10 podem ser o mesmo encontro ou dois.",
+        "reason": "Sem evento separado necessário; resolvido no 46.",
+        "added": true,
+        "event_id": 54
       },
       {
         "title": "Visitação (Maria e Isabel) e nascimento de João",
         "scriptures": "Lc 1:39-80",
-        "placement": "Região montanhosa da Judeia (entre eventos 1 e 2)",
-        "reason": "Opcional: liga João Batista ao início; inclui o cântico de Maria (Magnificat)."
+        "placement": "Região montanhosa da Judeia — acontecimento 2, entre a anunciação e o nascimento de Jesus. A cidade não é nomeada.",
+        "reason": "Opcional: liga João Batista ao início; inclui o cântico de Maria (Magnificat).",
+        "added": true,
+        "event_id": 2
       }
     ]
   }

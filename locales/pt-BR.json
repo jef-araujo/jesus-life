@@ -36,8 +36,9 @@
   "metaCertainty": "Valores de certeza",
   "metaPolicy": "Critério do texto",
   "metaSource": "Fonte do arquivo",
-  "suggestedTitle": "Sugeridos na revisão, fora destes cinquenta",
-  "suggestedNote": "Estes pontos não estão no mapa. A revisão os indica como lacunas; não são acontecimentos acrescentados ao relato.",
+  "suggestedTitle": "Sugestões da revisão",
+  "suggestedNote": "Cada sugestão está marcada no arquivo. As acrescentadas estão no mapa, com o número do acontecimento.",
+  "suggestedAdded": "Acrescentada ao mapa — acontecimento {id}",
   "aboutParagraphs": [
     "Jesus Life é um mapa de estudo, sem fins lucrativos, para memorizar os lugares, os acontecimentos, a ordem e a geografia da vida de Jesus, do nascimento em Belém à ascensão.",
     "A fonte são os quatro Evangelhos. Cada ficha traz a certeza do arquivo revisado: alta, tradicional, debatida ou indeterminada. Nada marcado como tradição ou debate é apresentado como se fosse versículo.",
@@ -52,7 +53,7 @@
   "noCompanions": "O trecho não nomeia quem o acompanhava.",
   "opensBible": "Abre a passagem no Bible Gateway, em nova aba.",
   "keyboard": "As setas do teclado percorrem os acontecimentos.",
-  "indexTitle": "Os cinquenta acontecimentos",
+  "indexTitle": "Os {total} acontecimentos",
   "progressLabel": "Acontecimento {current} de {total}",
   "sections": {
     "infancy": "Infância",

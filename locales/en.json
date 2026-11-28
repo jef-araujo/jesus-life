@@ -36,8 +36,9 @@
   "metaCertainty": "Certainty values",
   "metaPolicy": "Text rule",
   "metaSource": "File source",
-  "suggestedTitle": "Suggested in the review, not among these fifty",
-  "suggestedNote": "These points are not on the map. The review names them as gaps; they are not events added to the account.",
+  "suggestedTitle": "Suggestions from the review",
+  "suggestedNote": "Each suggestion is marked in the file. Those that were added are on the map, with the event number.",
+  "suggestedAdded": "Added to the map — event {id}",
   "aboutParagraphs": [
     "Jesus Life is a non-profit study map for memorizing the places, events, order, and geography of the life of Jesus, from the birth in Bethlehem to the ascension.",
     "The source is the four Gospels. Each record keeps the reviewed certainty: alta, tradicional, debatida, or indeterminada. Nothing marked as tradition or debate is presented as a verse.",
@@ -52,7 +53,7 @@
   "noCompanions": "This passage does not name who was with him.",
   "opensBible": "Opens the passage on Bible Gateway in a new tab.",
   "keyboard": "The arrow keys move through the events.",
-  "indexTitle": "The fifty events",
+  "indexTitle": "The {total} events",
   "progressLabel": "Event {current} of {total}",
   "sections": {
     "infancy": "Infancy",

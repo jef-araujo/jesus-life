@@ -2,7 +2,7 @@
 
 Mapa de estudo, sem fins lucrativos, para memorizar os lugares, os acontecimentos, a ordem e a geografia da vida de Jesus, do nascimento em Belém à ascensão. A fonte são os quatro Evangelhos. O tom é de leitura, não de jogo.
 
-O mapa mostra cinquenta pontos em ordem, ligados por um caminho. Vários acontecimentos acontecem no mesmo lugar (o templo, Cafarnaum, o túmulo). Esses pontos são afastados o suficiente para cada um poder ser aberto, e agrupados quando o mapa está distante.
+O mapa mostra cinquenta e oito pontos em ordem, ligados por um caminho. Vários acontecimentos acontecem no mesmo lugar (o templo, Cafarnaum, o túmulo). Esses pontos são afastados o suficiente para cada um poder ser aberto, e agrupados quando o mapa está distante.
 
 ## Princípio
 
@@ -33,9 +33,9 @@ O resultado fica em `out/`. Os mapas vêm do [OpenFreeMap](https://openfreemap.o
 
 `data/events.json` é a cópia exata do arquivo revisado. O relatório da revisão está em `data/revisao-events.md`. Não se reescreve o texto bíblico desse JSON: correções entram por pull request, citando a Escritura, e substituem o arquivo.
 
-Cada acontecimento traz `phase`, `title`, `location`, `region`, `summary`, `scriptures`, `characters`, `coordinates`, `companions`, `approx_period`, `jewish_context`, `historical_notes`, `certainty` e `review_notes`. A certeza usa as palavras da revisão: `alta`, `tradicional`, `debatida`, `indeterminada`, às vezes compostas com `/`. O mapa só colore o ponto; o texto da certeza permanece o do arquivo. `review_meta` guarda quem revisou, a cronologia adotada, a política de texto e eventos sugeridos que não entram nos cinquenta pontos.
+Cada acontecimento traz `phase`, `title`, `location`, `region`, `summary`, `scriptures`, `characters`, `coordinates`, `companions`, `approx_period`, `jewish_context`, `historical_notes`, `certainty` e `review_notes`. A certeza usa as palavras da revisão: `alta`, `tradicional`, `debatida`, `indeterminada`, às vezes compostas com `/`. O mapa só colore o ponto; o texto da certeza permanece o do arquivo. `review_meta` guarda quem revisou, a cronologia adotada, a política de texto e a lista de lacunas da revisão, agora marcadas como acrescentadas, cada uma com o `event_id`.
 
-`npm run validate`, chamado pelo build, exige os cinquenta acontecimentos numerados de 1 a 50 e recusa um arquivo marcado como provisório.
+`npm run validate`, chamado pelo build, exige os cinquenta e oito acontecimentos numerados de 1 a 58 e recusa um arquivo marcado como provisório. Também exige que cada item de `suggested_missing_events` esteja marcado como acrescentado e aponte para o acontecimento de mesmo título.
 
 Campos que podem ganhar tradução depois, dentro de `translations.en` ou `translations.pt-BR`, sem apagar o texto de base: `title`, `place`, `summary`, `approx_period`, `jewish_context`, `historical_notes`, `review_notes`, `companions` e `characters`.
 
