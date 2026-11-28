@@ -6,7 +6,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { CompanionsPanel } from "@/components/companions-panel";
 import { LifeMap, type MapCommand } from "@/components/life-map";
 import { PhaseScreen } from "@/components/phase-screen";
-import { TimelineBar } from "@/components/timeline-bar";
 import { dataset, eventField } from "@/lib/events";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { clearProgress, readProgress, writeProgress } from "@/lib/progress";
@@ -18,7 +17,8 @@ function StudyMap() {
   const [selectedId, setSelectedId] = useState(events[0]?.id ?? 1);
   const [visited, setVisited] = useState<number[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(false);
+  const [stage, setStage] = useState<"map" | "phase">("map");
   const [sheetTab, setSheetTab] = useState<"phase" | "company">("phase");
   const [narrow, setNarrow] = useState(false);
   const [command, setCommand] = useState<MapCommand | null>(null);
@@ -33,6 +33,7 @@ function StudyMap() {
     setSelectedId(id);
     setExpanded(true);
     setSheetTab("phase");
+    if (!window.matchMedia("(max-width: 767px)").matches) setStage("phase");
     if (!fly) return;
     token.current += 1;
     setCommand({ kind: "event", id, token: token.current });
@@ -90,16 +91,17 @@ function StudyMap() {
   }
 
   return (
-    <div className="flex h-dvh flex-col bg-background text-foreground">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-2 sm:px-4">
-        <div className="min-w-[10rem] flex-1">
-          <p className="font-heading text-xl leading-none tracking-tight">Jesus Life</p>
-          <p className="mt-1 truncate text-xs text-muted-foreground">
-            {t.tagline}
-            <span className="px-1">·</span>
-            {t.seenCount.replace("{seen}", String(visited.length)).replace("{total}", String(events.length))}
-          </p>
+    <div className="journey-app flex h-dvh flex-col text-[#3a2a1c]">
+      <header className="journey-bar">
+        <div className="journey-brand">
+          <p className="font-heading text-[1.65rem] leading-none tracking-tight">Jesus Life</p>
         </div>
+        <button type="button" className="journey-phase" onClick={() => (narrow ? setExpanded(true) : setStage("phase"))}>
+          <span className="journey-rule" />
+          <span>{t.phaseLabel.replace("{current}", String(selected.id)).replace("{total}", String(events.length))}</span>
+          <span className="journey-rule" />
+        </button>
+        <Compass />
         <div className="flex flex-wrap items-center gap-1.5">
           <Button type="button" variant="outline" className="h-9" onClick={() => view("region")}>
             {t.region}
@@ -160,16 +162,31 @@ function StudyMap() {
         </li>
       </ul>
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
-        <div className="relative min-h-0 flex-1">
+        {!narrow && stage === "phase" ? (
+          <PhaseScreen
+            variant="stage"
+            event={selected}
+            events={events}
+            visited={visited}
+            onSelect={(id) => go(id, true)}
+            onBack={() => {
+              setStage("map");
+              view("region");
+            }}
+          />
+        ) : null}
+        <div className={cn("relative min-h-0 flex-1", !narrow && stage === "phase" && "hidden")}>
           <LifeMap
             events={events}
             selectedId={selected.id}
             visitedIds={visited}
             onSelect={(id) => go(id, true)}
             command={command}
-            coverRatio={narrow && expanded ? 0.7 : 0}
+            coverRatio={narrow && expanded ? 0.55 : 0}
             loadingLabel={t.loadingMap}
             errorLabel={t.mapError}
+            locale={locale}
+            egyptLabel={t.egyptLabel}
           />
           <ul className="pointer-events-none absolute bottom-3 left-3 z-10 hidden max-w-none space-y-1 bg-card px-2.5 py-2 text-[11px] leading-snug text-foreground shadow-sm md:block">
             <li className="flex items-center gap-2">
@@ -192,19 +209,20 @@ function StudyMap() {
         </div>
         <aside
           className={cn(
-            "absolute inset-x-0 bottom-0 z-20 flex min-h-0 w-full flex-col overflow-hidden border-t bg-card shadow-[0_-8px_24px_rgba(42,36,28,0.06)]",
-            expanded ? "h-[70%] max-h-full" : "h-auto",
-            "md:static md:z-auto md:h-full md:max-h-none md:w-[min(28rem,40vw)] md:border-t-0 md:border-l md:shadow-none",
+            "company-drawer absolute inset-x-0 bottom-0 z-20 flex min-h-0 w-full flex-col overflow-hidden md:static md:z-auto md:h-full md:max-h-none md:w-[17.5rem] md:shrink-0",
+            expanded ? "h-[58%] max-h-full" : "h-auto",
+            !narrow && stage === "phase" && "hidden",
           )}
         >
           <button
             type="button"
-            className="flex w-full justify-center pt-2 md:hidden"
+            className="flex w-full items-center gap-3 px-3 py-2 md:hidden"
             onClick={() => setExpanded((value) => !value)}
             aria-expanded={expanded}
             aria-label={expanded ? t.collapse : t.expand}
           >
-            <span className="block h-1 w-10 rounded-full bg-border" />
+            <span className="mx-auto block h-1 w-10 shrink-0 rounded-full bg-[#c4b08a]" />
+            {!expanded ? <span className="min-w-0 flex-1 truncate text-left font-heading text-sm">{eventField(selected, "title", locale)}</span> : null}
           </button>
           <div className={cn("flex border-b md:hidden", !expanded && "hidden")}>
             <button
@@ -223,21 +241,15 @@ function StudyMap() {
             </button>
           </div>
           <div className={cn("flex min-h-0 flex-1 flex-col", !expanded && "max-md:hidden")}>
-            <div
-              className={cn(
-                "md:max-h-[38%] md:shrink-0 md:overflow-y-auto md:border-b",
-                sheetTab === "company" ? "max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto" : "max-md:hidden",
-              )}
-            >
+            <div className={cn("hidden min-h-0 flex-1 overflow-y-auto md:block", sheetTab === "company" && "max-md:block max-md:flex-1")}>
               <CompanionsPanel eventId={selected.id} />
             </div>
-            <div className={cn("min-h-0 flex-1 overflow-y-auto", sheetTab !== "phase" && "max-md:hidden")}>
+            <div className={cn("min-h-0 flex-1 overflow-y-auto md:hidden", sheetTab !== "phase" && "max-md:hidden")}>
               <PhaseScreen event={selected} events={events} visited={visited} onSelect={(id) => go(id, true)} />
             </div>
           </div>
         </aside>
       </div>
-      <TimelineBar events={events} selected={selected} onSelect={(id) => go(id, true)} />
 
       <dialog
         ref={indexRef}
@@ -371,6 +383,19 @@ function StudyMap() {
         </div>
       </dialog>
     </div>
+  );
+}
+
+function Compass() {
+  return (
+    <svg className="journey-compass" viewBox="0 0 64 64" aria-hidden>
+      <circle cx="32" cy="32" r="28" fill="none" stroke="#6b4a22" strokeWidth="1.4" />
+      <circle cx="32" cy="32" r="3" fill="#6b4a22" />
+      <path d="M32 8 L36 32 L32 28 L28 32 Z" fill="#8d6b2f" />
+      <path d="M32 56 L28 32 L32 36 L36 32 Z" fill="#c4b59a" />
+      <path d="M8 32 L32 28 L28 32 L32 36 Z" fill="#c4b59a" />
+      <path d="M56 32 L32 36 L36 32 L32 28 Z" fill="#c4b59a" />
+    </svg>
   );
 }
 

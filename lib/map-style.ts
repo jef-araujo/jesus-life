@@ -33,6 +33,18 @@ export function loadParchmentStyle(): Promise<StyleSpecification> {
   return cached;
 }
 
+function hideModern(layer: StyleLayer): void {
+  const id = layer.id;
+  const modern =
+    layer.type === "symbol" ||
+    id === "building" ||
+    /road|bridge|rail|highway|tunnel|aeroway|boundary|landuse|landcover|park|building/.test(id);
+  if (!modern) return;
+  const layout = (layer.layout ?? {}) as Record<string, unknown>;
+  layout.visibility = "none";
+  layer.layout = layout as typeof layer.layout;
+}
+
 function parchmentFrom(input: StyleSpecification): StyleSpecification {
   const style = structuredClone(input);
   style.sources["esri-hillshade"] = {
@@ -46,6 +58,7 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
   };
 
   for (const layer of style.layers) {
+    hideModern(layer);
     recolor(layer);
   }
 
@@ -67,9 +80,9 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
     type: "raster",
     source: "esri-hillshade",
     paint: {
-      "raster-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.08, 7, 0.28, 10, 0.48, 13, 0.42],
-      "raster-saturation": -0.9,
-      "raster-contrast": 0.12,
+      "raster-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.7, 7, 0.82, 11, 0.74, 14, 0.62],
+      "raster-saturation": -0.45,
+      "raster-contrast": 0.35,
     },
   });
 
@@ -82,19 +95,23 @@ function recolor(layer: StyleLayer): void {
   const id = layer.id;
 
   if (id === "background") {
-    paint["background-color"] = "#e4d3b0";
+    paint["background-color"] = "#a67c4e";
     return;
   }
   if (id === "natural_earth") {
-    paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.95, 6, 0.82, 8, 0.4, 11, 0.08];
+    paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.45, 7, 0.28, 11, 0.08];
+    paint["raster-saturation"] = -0.2;
+    paint["raster-contrast"] = 0.25;
     return;
   }
   if (id === "water") {
-    paint["fill-color"] = "#b7c4ba";
+    paint["fill-color"] = "#6e8fa3";
+    paint["fill-opacity"] = 0.92;
     return;
   }
   if (id.startsWith("waterway") && paint["line-color"] !== undefined) {
-    paint["line-color"] = "#8ea497";
+    paint["line-color"] = "#4d7384";
+    paint["line-width"] = 1.4;
     return;
   }
   if (id === "park" || id.startsWith("landcover") || id.startsWith("landuse")) {
