@@ -150,12 +150,15 @@ function suggestedList(value: unknown): SuggestedEvent[] {
   return value.filter(isRecord).flatMap((item) => {
     const title = asString(item.title);
     if (!title) return [];
+    const eventId = asNumber(item.event_id ?? item.eventId);
     return [
       {
         title,
         scriptures: asString(item.scriptures ?? item.scripture),
         placement: asString(item.placement),
         reason: asString(item.reason),
+        added: item.added === true,
+        eventId,
       },
     ];
   });

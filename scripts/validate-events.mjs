@@ -6,6 +6,7 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const data = JSON.parse(readFileSync(join(root, "data/events.json"), "utf8"));
 const problems = [];
 const events = data.events;
+const expectedCount = 58;
 
 if (!data.review_meta || typeof data.review_meta !== "object") {
   problems.push("review_meta ausente");
@@ -26,8 +27,8 @@ if (data.review_meta?.provisional === true) {
 
 if (!Array.isArray(events)) {
   problems.push("events não é uma lista");
-} else if (events.length !== 50) {
-  problems.push(`esperados 50 acontecimentos, encontrados ${events.length}`);
+} else if (events.length !== expectedCount) {
+  problems.push(`esperados ${expectedCount} acontecimentos, encontrados ${events.length}`);
 }
 
 const ids = new Set();
@@ -61,9 +62,23 @@ for (const event of events ?? []) {
   if (!Array.isArray(event.characters)) problems.push(`${label}: characters não é lista`);
 }
 
-const expected = Array.from({ length: 50 }, (_, index) => index + 1);
+const expected = Array.from({ length: expectedCount }, (_, index) => index + 1);
 if (JSON.stringify([...ids].sort((a, b) => a - b)) !== JSON.stringify(expected)) {
-  problems.push("os ids não são 1..50");
+  problems.push(`os ids não são 1..${expectedCount}`);
+}
+
+for (const item of data.review_meta?.suggested_missing_events ?? []) {
+  const title = typeof item?.title === "string" ? item.title : "?";
+  if (item?.added !== true) {
+    problems.push(`sugestão não marcada como acrescentada: ${title}`);
+    continue;
+  }
+  const match = (events ?? []).find((event) => event.id === item.event_id);
+  if (!match) {
+    problems.push(`sugestão sem event_id válido: ${title}`);
+  } else if (match.title !== title) {
+    problems.push(`título da sugestão não bate com o acontecimento ${item.event_id}: ${title}`);
+  }
 }
 
 if (problems.length > 0) {
@@ -71,4 +86,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log("ok: 50 acontecimentos do arquivo revisado");
+console.log(`ok: ${expectedCount} acontecimentos do arquivo revisado`);

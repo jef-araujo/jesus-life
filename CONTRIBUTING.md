@@ -20,14 +20,14 @@ Nada que os Evangelhos não dizem é apresentado como texto bíblico.
 
 ## Propor um acontecimento novo
 
-Os cinquenta pontos atuais são o conjunto revisado. Um acontecimento novo não entra no meio da lista sem uma proposta.
+Os cinquenta e oito pontos atuais são o conjunto revisado, já com as lacunas que a revisão tinha sugerido. Um acontecimento novo não entra no meio da lista sem uma proposta.
 
 1. Abra uma issue com o modelo «Novo acontecimento» antes de abrir o pull request.
-2. Diga o título, o lugar, as coordenadas que propõe, a fase em que ele entraria e por que os cinquenta pontos atuais não o cobrem.
+2. Diga o título, o lugar, as coordenadas que propõe, a fase em que ele entraria e por que os cinquenta e oito pontos atuais não o cobrem.
 3. Cite os Evangelhos que narram a cena. Se o lugar exato não estiver no texto, a `certainty` precisa dizer `tradicional`, `debatida` ou `indeterminada`.
-4. A issue serve para combinar o número (`id`) e a ordem. O pull request só renumera os acontecimentos seguintes quando essa ordem estiver aceita. `npm run validate` exige ids de 1 a 50 sem repetição; se o total deixar de ser 50, o validador também precisa ser atualizado no mesmo pull request, com o motivo na descrição.
+4. A issue serve para combinar o número (`id`) e a ordem. O pull request só renumera os acontecimentos seguintes quando essa ordem estiver aceita. `npm run validate` exige ids de 1 a 58 sem repetição; se o total deixar de ser 58, o validador também precisa ser atualizado no mesmo pull request, com o motivo na descrição.
 
-Sugestões já anotadas na revisão estão em `review_meta.suggested_missing_events` e em **Sobre** no mapa. Não estão no mapa. Podem ser o ponto de partida de uma proposta, não são aprovação automática.
+As sugestões da revisão estão em `review_meta.suggested_missing_events` e em **Sobre** no mapa, marcadas como acrescentadas, com o `event_id`. Não são uma segunda lista de pontos fora do mapa.
 
 ## Erro do aplicativo
 

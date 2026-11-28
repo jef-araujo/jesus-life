@@ -61,6 +61,8 @@ export type SuggestedEvent = {
   scriptures: string;
   placement: string;
   reason: string;
+  added: boolean;
+  eventId: number | null;
 };
 
 export type ReviewMeta = {

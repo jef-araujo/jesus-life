@@ -176,7 +176,7 @@ function StudyMap() {
         className="m-auto w-[min(36rem,calc(100%-1.5rem))] border border-border bg-card p-0 text-foreground backdrop:bg-[#2a241c]/40"
       >
         <div className="flex items-center justify-between border-b px-4 py-3">
-          <h2 className="font-heading text-lg">{t.indexTitle}</h2>
+          <h2 className="font-heading text-lg">{t.indexTitle.replace("{total}", String(events.length))}</h2>
           <Button type="button" variant="ghost" onClick={() => indexRef.current?.close()}>
             {t.close}
           </Button>
@@ -263,6 +263,11 @@ function StudyMap() {
                     <span className="font-medium">{item.title}</span>
                     {item.scriptures ? ` — ${item.scriptures}` : ""}
                     {item.placement ? <span className="block text-muted-foreground">{item.placement}</span> : null}
+                    {item.added ? (
+                      <span className="block text-muted-foreground">
+                        {t.suggestedAdded.replace("{id}", String(item.eventId ?? ""))}
+                      </span>
+                    ) : null}
                   </li>
                 ))}
               </ul>
