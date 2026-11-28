@@ -1,0 +1,50 @@
+# Jesus Life
+
+Mapa de estudo, sem fins lucrativos, para memorizar os lugares, os acontecimentos, a ordem e a geografia da vida de Jesus, do nascimento em Belém à ascensão. A fonte são os quatro Evangelhos. O tom é de leitura, não de jogo.
+
+O mapa mostra cinquenta pontos em ordem, ligados por um caminho. Vários acontecimentos acontecem no mesmo lugar (o templo, Cafarnaum, o túmulo). Esses pontos são afastados o suficiente para cada um poder ser aberto, e agrupados quando o mapa está distante.
+
+## Princípio
+
+Nada que os Evangelhos não dizem é apresentado como texto bíblico. Tradição, debate e o que o texto não informa ficam na certeza do próprio arquivo: `alta`, `tradicional`, `debatida` ou `indeterminada`.
+
+Uma correção de conteúdo, em pull request, precisa citar o trecho da Escritura em que se apoia. Não se completa o relato com o que o texto não diz. O modo de propor correção ou acontecimento novo está em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Como executar
+
+É preciso Node.js 20 ou mais recente.
+
+```bash
+npm install
+npm run dev
+```
+
+O mapa abre em [http://127.0.0.1:3847](http://127.0.0.1:3847). A interface começa em português. O inglês está no seletor de idioma. O texto dos acontecimentos está em português; traduções futuras entram em `translations` dentro de cada acontecimento, sem apagar o texto de base.
+
+A exportação estática, pronta para publicar sem servidor de aplicação:
+
+```bash
+npm run build
+```
+
+O resultado fica em `out/`. Os mapas vêm do [OpenFreeMap](https://openfreemap.org/) (estilo Positron), sem chave de API. A atribuição do mapa deve permanecer visível. `npm run dev` e `npm run build` copiam o worker do MapLibre para `public/` antes de subir o mapa.
+
+## Os dados
+
+`data/events.json` é a cópia exata do arquivo revisado. O relatório da revisão está em `data/revisao-events.md`. Não se reescreve o texto bíblico desse JSON: correções entram por pull request, citando a Escritura, e substituem o arquivo.
+
+Cada acontecimento traz `phase`, `title`, `location`, `region`, `summary`, `scriptures`, `characters`, `coordinates`, `companions`, `approx_period`, `jewish_context`, `historical_notes`, `certainty` e `review_notes`. A certeza usa as palavras da revisão: `alta`, `tradicional`, `debatida`, `indeterminada`, às vezes compostas com `/`. O mapa só colore o ponto; o texto da certeza permanece o do arquivo. `review_meta` guarda quem revisou, a cronologia adotada, a política de texto e eventos sugeridos que não entram nos cinquenta pontos.
+
+`npm run validate`, chamado pelo build, exige os cinquenta acontecimentos numerados de 1 a 50 e recusa um arquivo marcado como provisório.
+
+Campos que podem ganhar tradução depois, dentro de `translations.en` ou `translations.pt-BR`, sem apagar o texto de base: `title`, `place`, `summary`, `approx_period`, `jewish_context`, `historical_notes`, `review_notes`, `companions` e `characters`.
+
+## Licença
+
+O código do aplicativo está sob a licença MIT, no arquivo [LICENSE](LICENSE).
+
+Os dados bíblicos e as notas (`data/events.json` e `data/revisao-events.md`) são oferecidos para reuso não comercial, com atribuição a este projeto e à revisão registrada em `review_meta`. Não há, no arquivo, outra escolha de licença que substitua esta.
+
+## O que fica para depois
+
+Não há quiz, cenas ilustradas nem figuras de pessoas. As pastas `features/quiz`, `features/scenes` e `features/sprites` estão reservadas. Quando forem feitas, devem ler os acontecimentos de `lib/events.ts` e não criar um segundo relato.
