@@ -1,0 +1,53 @@
+name: Novo acontecimento
+description: Propor um ponto que ainda não está entre os cinquenta.
+title: "[novo] "
+labels: []
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Título
+      placeholder: "Escolha dos Doze"
+    validations:
+      required: true
+  - type: textarea
+    id: scripture
+    attributes:
+      label: Referência dos Evangelhos
+      description: Os trechos que narram a cena. Sem citação, a proposta não entra no mapa.
+      placeholder: "Mc 3:13-19; Lc 6:12-16; Mt 10:1-4"
+    validations:
+      required: true
+  - type: textarea
+    id: place
+    attributes:
+      label: Lugar e coordenadas
+      description: O que o texto nomeia e, se propuser um pino, a latitude e a longitude. Se o ponto exato não estiver no texto, diga que é tradição, debate ou indeterminação.
+    validations:
+      required: true
+  - type: textarea
+    id: order
+    attributes:
+      label: Onde entra na ordem
+      description: Entre quais acontecimentos atuais, e por quê. A renumeração só acontece depois que a ordem for aceita.
+    validations:
+      required: true
+  - type: dropdown
+    id: certainty
+    attributes:
+      label: Certeza proposta
+      options:
+        - alta
+        - alta (evento) / tradicional (local)
+        - alta (evento) / debatida
+        - indeterminada
+        - outra (explique abaixo)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: O que não é texto bíblico
+      description: Tradições, harmonizações e limites do lugar. Isso precisa aparecer rotulado, não dentro do relato como se fosse versículo.
+    validations:
+      required: true

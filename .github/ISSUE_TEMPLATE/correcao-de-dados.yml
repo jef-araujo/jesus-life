@@ -1,0 +1,49 @@
+name: Correção de dados
+description: Corrigir um acontecimento, uma referência, um lugar ou uma nota já publicada.
+title: "[dados] "
+labels: []
+body:
+  - type: input
+    id: event
+    attributes:
+      label: Acontecimento
+      description: Número e título, como em «10. Batismo de Jesus».
+      placeholder: "10. Batismo de Jesus"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: O que está incorreto
+      description: Diga o campo (summary, scriptures, location, certainty, historical_notes ou outro) e o texto atual.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correção proposta
+      description: O texto que deve ficar no lugar. Não apresente como bíblico o que o Evangelho não diz.
+    validations:
+      required: true
+  - type: textarea
+    id: scripture
+    attributes:
+      label: Referência dos Evangelhos
+      description: Livro, capítulo e versículos que sustentam a correção. Exemplo «Lc 2:4-7; Mt 2:1».
+      placeholder: "Lc 2:4-7"
+    validations:
+      required: true
+  - type: dropdown
+    id: certainty
+    attributes:
+      label: Como a certeza deve ficar
+      description: Tradição, debate e o que o texto não informa precisam continuar rotulados.
+      options:
+        - alta
+        - tradicional
+        - debatida
+        - indeterminada
+        - composta (descreva no texto da correção, com « / »)
+        - sem mudança de certeza
+    validations:
+      required: true

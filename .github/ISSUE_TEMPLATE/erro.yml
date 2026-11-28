@@ -1,0 +1,32 @@
+name: Erro
+description: Falha do mapa, da navegação, do build ou de outro comportamento do aplicativo.
+title: "[erro] "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: O que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Passos, acontecimento aberto (número) e, se for o caso, o tamanho da tela.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Navegador e sistema, ou a mensagem do `npm run build`.
+      placeholder: "Firefox 133, Android"
+    validations:
+      required: true
