@@ -1,0 +1,283 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { EventPanel } from "@/components/event-panel";
+import { LifeMap, type MapCommand } from "@/components/life-map";
+import { TimelineBar } from "@/components/timeline-bar";
+import { dataset, eventField } from "@/lib/events";
+import { I18nProvider, useI18n } from "@/lib/i18n";
+import { cn } from "cn";
+
+function StudyMap() {
+  const { locale, setLocale, t } = useI18n();
+  const events = dataset.events;
+  const [selectedId, setSelectedId] = useState(events[0]?.id ?? 1);
+  const [expanded, setExpanded] = useState(true);
+  const [narrow, setNarrow] = useState(false);
+  const [command, setCommand] = useState<MapCommand | null>(null);
+  const token = useRef(0);
+  const indexRef = useRef<HTMLDialogElement>(null);
+  const aboutRef = useRef<HTMLDialogElement>(null);
+  const selected = events.find((event) => event.id === selectedId) ?? events[0];
+
+  const go = useCallback((id: number, fly: boolean) => {
+    setSelectedId(id);
+    if (!fly) return;
+    token.current += 1;
+    setCommand({ kind: "event", id, token: token.current });
+  }, []);
+
+  const view = (kind: "region" | "route") => {
+    token.current += 1;
+    setCommand({ kind, token: token.current });
+  };
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const apply = () => setNarrow(query.matches);
+    apply();
+    query.addEventListener("change", apply);
+    return () => query.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const index = events.findIndex((item) => item.id === selectedId);
+      const next = events[index + (event.key === "ArrowRight" ? 1 : -1)];
+      if (next) go(next.id, true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [events, go, selectedId]);
+
+  if (!selected) {
+    return <p className="p-6 text-sm">{t.mapError}</p>;
+  }
+
+  return (
+    <div className="flex h-dvh flex-col bg-background text-foreground">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b px-3 py-2 sm:px-4">
+        <div className="min-w-[10rem] flex-1">
+          <p className="font-heading text-xl leading-none tracking-tight">Jesus Life</p>
+          <p className="mt-1 truncate text-xs text-muted-foreground">{t.tagline}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Button type="button" variant="outline" className="h-9" onClick={() => view("region")}>
+            {t.region}
+          </Button>
+          <Button type="button" variant="outline" className="h-9" onClick={() => view("route")}>
+            {t.route}
+          </Button>
+          <Button type="button" variant="outline" className="h-9" onClick={() => indexRef.current?.showModal()}>
+            {t.index}
+          </Button>
+          <Button type="button" variant="ghost" className="h-9" onClick={() => aboutRef.current?.showModal()}>
+            {t.about}
+          </Button>
+          <div className="ml-1 flex rounded-md border border-border p-0.5" role="group" aria-label={t.language}>
+            <button
+              type="button"
+              className={cn("h-8 rounded px-2 text-xs", locale === "pt-BR" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}
+              aria-pressed={locale === "pt-BR"}
+              onClick={() => setLocale("pt-BR")}
+            >
+              {t.langPt}
+            </button>
+            <button
+              type="button"
+              className={cn("h-8 rounded px-2 text-xs", locale === "en" ? "bg-primary text-primary-foreground" : "text-muted-foreground")}
+              aria-pressed={locale === "en"}
+              onClick={() => setLocale("en")}
+            >
+              {t.langEn}
+            </button>
+          </div>
+        </div>
+      </header>
+      {dataset.reviewMeta.provisional ? (
+        <button
+          type="button"
+          onClick={() => aboutRef.current?.showModal()}
+          className="border-b bg-[#f3e6d4] px-3 py-1.5 text-left text-xs text-[#5c4530] sm:px-4"
+        >
+          {t.provisional}
+        </button>
+      ) : null}
+      <ul className="flex gap-3 overflow-x-auto border-b px-3 py-1.5 text-[10px] text-muted-foreground md:hidden">
+        <li className="flex shrink-0 items-center gap-1.5">
+          <span className="inline-block size-2 rounded-full bg-[#2f3b2e]" />
+          {t.legendBiblical}
+        </li>
+        <li className="flex shrink-0 items-center gap-1.5">
+          <span className="inline-block size-2 rounded-full bg-[#8a5a32]" />
+          {t.legendTraditional}
+        </li>
+        <li className="flex shrink-0 items-center gap-1.5">
+          <span className="inline-block size-2 rounded-full bg-[#5e564c]" />
+          {t.legendUncertain}
+        </li>
+      </ul>
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
+        <div className="relative min-h-0 flex-1">
+          <LifeMap
+            events={events}
+            selectedId={selected.id}
+            onSelect={(id) => go(id, true)}
+            command={command}
+            coverRatio={narrow && expanded ? 0.7 : 0}
+            loadingLabel={t.loadingMap}
+            errorLabel={t.mapError}
+          />
+          <ul className="pointer-events-none absolute top-3 left-14 z-10 hidden max-w-none space-y-1 bg-card/90 px-2.5 py-2 text-[11px] leading-snug text-foreground shadow-sm md:block">
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-2.5 rounded-full bg-[#2f3b2e]" />
+              {t.legendBiblical}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-2.5 rounded-full bg-[#8a5a32]" />
+              {t.legendTraditional}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block size-2.5 rounded-full bg-[#5e564c]" />
+              {t.legendUncertain}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block h-0.5 w-3 bg-[#7a3e36]" />
+              {t.legendRoute}
+            </li>
+          </ul>
+        </div>
+        <aside
+          className={cn(
+            "absolute inset-x-0 bottom-0 z-20 flex min-h-0 w-full flex-col overflow-hidden border-t bg-card shadow-[0_-8px_24px_rgba(42,36,28,0.06)]",
+            expanded ? "h-[70%] max-h-full" : "h-auto",
+            "md:static md:z-auto md:h-full md:max-h-none md:w-[min(26rem,38vw)] md:border-t-0 md:border-l md:shadow-none",
+          )}
+        >
+          <EventPanel
+            event={selected}
+            events={events}
+            expanded={expanded}
+            onToggleExpanded={() => setExpanded((value) => !value)}
+            onSelect={(id) => go(id, true)}
+          />
+        </aside>
+      </div>
+      <TimelineBar events={events} selected={selected} onSelect={(id) => go(id, true)} />
+
+      <dialog
+        ref={indexRef}
+        className="m-auto w-[min(36rem,calc(100%-1.5rem))] border border-border bg-card p-0 text-foreground backdrop:bg-[#2a241c]/40"
+      >
+        <div className="flex items-center justify-between border-b px-4 py-3">
+          <h2 className="font-heading text-lg">{t.indexTitle}</h2>
+          <Button type="button" variant="ghost" onClick={() => indexRef.current?.close()}>
+            {t.close}
+          </Button>
+        </div>
+        <ScrollArea className="h-[min(70dvh,36rem)]">
+          <ol className="px-2 py-2">
+            {events.map((event) => (
+              <li key={event.id}>
+                <button
+                  type="button"
+                  className={cn(
+                    "flex w-full gap-3 px-2 py-2 text-left text-sm hover:bg-muted",
+                    event.id === selected.id && "bg-muted",
+                  )}
+                  onClick={() => {
+                    go(event.id, true);
+                    indexRef.current?.close();
+                  }}
+                >
+                  <span className="w-7 shrink-0 tabular-nums text-muted-foreground">{event.id}</span>
+                  <span>
+                    <span className="block">{eventField(event, "title", locale)}</span>
+                    <span className="block text-xs text-muted-foreground">{eventField(event, "place", locale)}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </ScrollArea>
+      </dialog>
+
+      <dialog
+        ref={aboutRef}
+        className="m-auto w-[min(38rem,calc(100%-1.5rem))] border border-border bg-card p-0 text-foreground backdrop:bg-[#2a241c]/40"
+      >
+        <div className="flex items-center justify-between border-b px-4 py-3">
+          <h2 className="font-heading text-lg">{t.aboutTitle}</h2>
+          <Button type="button" variant="ghost" onClick={() => aboutRef.current?.close()}>
+            {t.close}
+          </Button>
+        </div>
+        <div className="max-h-[min(70dvh,34rem)] space-y-3 overflow-y-auto px-4 py-4 text-sm leading-relaxed">
+          {t.aboutParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {dataset.reviewMeta.source ? (
+            <p>
+              <span className="text-muted-foreground">{t.metaSource}. </span>
+              {dataset.reviewMeta.source}
+            </p>
+          ) : null}
+          {dataset.reviewMeta.reviewedBy ? (
+            <p>
+              <span className="text-muted-foreground">{t.metaReviewed}. </span>
+              {dataset.reviewMeta.reviewedBy}
+              {dataset.reviewMeta.reviewDate ? ` (${dataset.reviewMeta.reviewDate})` : ""}
+            </p>
+          ) : null}
+          {dataset.reviewMeta.chronologyBasis ? (
+            <p>
+              <span className="text-muted-foreground">{t.metaChronology}. </span>
+              {dataset.reviewMeta.chronologyBasis}
+            </p>
+          ) : null}
+          {dataset.reviewMeta.certaintyValues ? (
+            <p>
+              <span className="text-muted-foreground">{t.metaCertainty}. </span>
+              {dataset.reviewMeta.certaintyValues}
+            </p>
+          ) : null}
+          {dataset.reviewMeta.textPolicy ? (
+            <p>
+              <span className="text-muted-foreground">{t.metaPolicy}. </span>
+              {dataset.reviewMeta.textPolicy}
+            </p>
+          ) : null}
+          {dataset.reviewMeta.suggestedMissing.length > 0 ? (
+            <div className="space-y-2 border-t pt-3">
+              <h3 className="font-heading text-base">{t.suggestedTitle}</h3>
+              <p className="text-muted-foreground">{t.suggestedNote}</p>
+              <ul className="space-y-2">
+                {dataset.reviewMeta.suggestedMissing.map((item) => (
+                  <li key={item.title}>
+                    <span className="font-medium">{item.title}</span>
+                    {item.scriptures ? ` — ${item.scriptures}` : ""}
+                    {item.placement ? <span className="block text-muted-foreground">{item.placement}</span> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+      </dialog>
+    </div>
+  );
+}
+
+export function LifeApp() {
+  return (
+    <I18nProvider>
+      <StudyMap />
+    </I18nProvider>
+  );
+}
