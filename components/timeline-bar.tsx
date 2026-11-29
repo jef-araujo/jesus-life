@@ -9,9 +9,10 @@ type TimelineBarProps = {
   events: GospelEvent[];
   selected: GospelEvent;
   onSelect: (id: number) => void;
+  disabled?: boolean;
 };
 
-export function TimelineBar({ events, selected, onSelect }: TimelineBarProps) {
+export function TimelineBar({ events, selected, onSelect, disabled = false }: TimelineBarProps) {
   const { locale, t } = useI18n();
   const total = events.length;
   const title = eventField(selected, "title", locale);
@@ -32,7 +33,7 @@ export function TimelineBar({ events, selected, onSelect }: TimelineBarProps) {
           variant="outline"
           className="h-11 shrink-0 px-3"
           onClick={() => step(-1)}
-          disabled={atStart}
+          disabled={disabled || atStart}
         >
           {t.previous}
         </Button>
@@ -54,12 +55,13 @@ export function TimelineBar({ events, selected, onSelect }: TimelineBarProps) {
               max={events[events.length - 1]?.id ?? total}
               step={1}
               value={selected.id}
+              disabled={disabled}
               onChange={(change) => onSelect(Number(change.target.value))}
               className="h-2 w-full cursor-pointer accent-[#2f3b2e]"
             />
           </label>
         </div>
-        <Button type="button" className="h-11 shrink-0 px-3" onClick={() => step(1)} disabled={atEnd}>
+        <Button type="button" className="h-11 shrink-0 px-3" onClick={() => step(1)} disabled={disabled || atEnd}>
           {t.next}
         </Button>
       </div>

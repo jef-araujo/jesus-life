@@ -13,9 +13,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * OpenFreeMap Liberty already paints Natural Earth shaded relief (no key).
- * A public Esri hillshade adds relief after that raster runs out, also with no key.
- * Vector colors are shifted to parchment so the close zoom stays an earth-tone map.
+ * OpenFreeMap supplies the real coast, lake, and river. Esri hillshade supplies relief.
+ * Everything that reads as a street map — roads, buildings, parcels, borders, names — is hidden.
+ * What remains is parchment, painted hills, and gouache water. Biblical names are added separately.
  */
 export function loadParchmentStyle(): Promise<StyleSpecification> {
   if (!cached) {
@@ -41,39 +41,84 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
       "https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}",
     ],
     tileSize: 256,
-    maxzoom: 16,
+    maxzoom: 13,
     attribution: HILLSHADE_ATTRIBUTION,
   };
 
   for (const layer of style.layers) {
+    if (shouldHide(layer)) {
+      hideLayer(layer);
+      continue;
+    }
     recolor(layer);
   }
 
-  if (!style.layers.some((layer) => layer.id === "natural_earth") && style.sources.ne2_shaded) {
-    style.layers.splice(1, 0, {
-      id: "natural_earth",
-      type: "raster",
-      source: "ne2_shaded",
-      paint: {
-        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.95, 6, 0.82, 8, 0.4, 11, 0.08],
-      },
-    });
-  }
-
-  const reliefIndex = style.layers.findIndex((layer) => layer.id === "natural_earth");
-  const insertAt = reliefIndex >= 0 ? reliefIndex + 1 : 1;
+  const background = style.layers.findIndex((layer) => layer.id === "background");
+  const insertAt = background >= 0 ? background + 1 : 1;
   style.layers.splice(insertAt, 0, {
     id: "relief-hillshade",
     type: "raster",
     source: "esri-hillshade",
+    maxzoom: 13.5,
     paint: {
-      "raster-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.08, 7, 0.28, 10, 0.48, 13, 0.42],
-      "raster-saturation": -0.9,
-      "raster-contrast": 0.12,
+      "raster-opacity": 0.78,
+      "raster-saturation": -0.25,
+      "raster-contrast": 0.42,
+      "raster-brightness-min": 0.08,
+      "raster-brightness-max": 0.92,
+      "raster-hue-rotate": 12,
+      "raster-layer-blend": "multiply",
+    },
+  });
+
+  style.layers.push({
+    id: "water-shore",
+    type: "line",
+    source: "openmaptiles",
+    "source-layer": "water",
+    paint: {
+      "line-color": "#1d5164",
+      "line-width": ["interpolate", ["linear"], ["zoom"], 6, 0.6, 11, 1.4, 14, 2],
+      "line-opacity": 0.45,
     },
   });
 
   return style;
+}
+
+function sourceLayer(layer: StyleLayer): string {
+  return "source-layer" in layer && typeof layer["source-layer"] === "string" ? layer["source-layer"] : "";
+}
+
+function shouldHide(layer: StyleLayer): boolean {
+  const from = sourceLayer(layer);
+  if (
+    from === "transportation" ||
+    from === "transportation_name" ||
+    from === "poi" ||
+    from === "place" ||
+    from === "building" ||
+    from === "aeroway" ||
+    from === "aerodrome_label" ||
+    from === "boundary" ||
+    from === "park" ||
+    from === "housenumber" ||
+    from === "landcover" ||
+    from === "landuse"
+  ) {
+    return true;
+  }
+  if (layer.type === "symbol") return true;
+  if (layer.id === "natural_earth") return true;
+  if (/^(landuse_|landcover_|park|building|aeroway|boundary|poi_|label_|highway-|road_|tunnel_|bridge_)/.test(layer.id)) {
+    return true;
+  }
+  return false;
+}
+
+function hideLayer(layer: StyleLayer): void {
+  const record = layer as StyleLayer & { layout?: Record<string, unknown> };
+  record.layout = { ...(record.layout ?? {}), visibility: "none" };
 }
 
 function recolor(layer: StyleLayer): void {
@@ -82,43 +127,17 @@ function recolor(layer: StyleLayer): void {
   const id = layer.id;
 
   if (id === "background") {
-    paint["background-color"] = "#e4d3b0";
-    return;
-  }
-  if (id === "natural_earth") {
-    paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.95, 6, 0.82, 8, 0.4, 11, 0.08];
+    paint["background-color"] = "#e4c98a";
     return;
   }
   if (id === "water") {
-    paint["fill-color"] = "#b7c4ba";
+    paint["fill-color"] = "#2f7f93";
+    paint["fill-opacity"] = 0.94;
     return;
   }
   if (id.startsWith("waterway") && paint["line-color"] !== undefined) {
-    paint["line-color"] = "#8ea497";
-    return;
-  }
-  if (id === "park" || id.startsWith("landcover") || id.startsWith("landuse")) {
-    if (paint["fill-color"] !== undefined) paint["fill-color"] = "#ddd4bc";
-    if (typeof paint["fill-opacity"] === "number") paint["fill-opacity"] = Math.min(paint["fill-opacity"], 0.28);
-    return;
-  }
-  if (id === "building") {
-    paint["fill-color"] = "#e6dcc8";
-    paint["fill-opacity"] = 0.45;
-    return;
-  }
-  if (layer.type === "line" && /road|bridge|rail|highway|tunnel|aeroway/.test(id)) {
-    if (paint["line-color"] !== undefined) {
-      paint["line-color"] = id.includes("casing") ? "#b6a68c" : "#f0e6d4";
-    }
-    return;
-  }
-  if (id.startsWith("boundary") && paint["line-color"] !== undefined) {
-    paint["line-color"] = "#8d7b64";
-    return;
-  }
-  if (layer.type === "symbol") {
-    if (paint["text-color"] !== undefined) paint["text-color"] = "#3c3226";
-    if (paint["text-halo-color"] !== undefined) paint["text-halo-color"] = "#f3ead8";
+    paint["line-color"] = "#247196";
+    paint["line-width"] = ["interpolate", ["linear"], ["zoom"], 6, 1.1, 9, 1.8, 12, 2.6, 14, 3.4];
+    paint["line-opacity"] = 0.92;
   }
 }
