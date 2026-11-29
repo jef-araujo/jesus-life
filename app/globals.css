@@ -318,6 +318,28 @@ input[type="range"] {
   pointer-events: none;
 }
 
+.board-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(circle at 20% 30%, rgb(120 80 30 / 18%) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, rgb(90 60 20 / 16%) 0 1px, transparent 1.6px);
+  background-size: 7px 9px, 11px 8px;
+}
+
+.map-credit {
+  margin: 0;
+  padding: 0.15rem 0.7rem 0.35rem;
+  background: #f6edd8;
+  color: #6a5844;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+}
+
 .board-edge-svg {
   position: absolute;
   inset: 0;
@@ -370,8 +392,9 @@ input[type="range"] {
 .board-legend {
   position: absolute;
   z-index: 4;
-  bottom: 4.3rem;
-  left: 4.6rem;
+  top: 9.4rem;
+  right: 4.6rem;
+  left: auto;
   display: none;
   max-width: 11.5rem;
   flex-direction: column;

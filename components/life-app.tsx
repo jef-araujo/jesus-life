@@ -25,6 +25,7 @@ function StudyMap() {
   const [expanded, setExpanded] = useState(false);
   const [narrow, setNarrow] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  const [quizEventId, setQuizEventId] = useState<number | null>(null);
   const [focusId, setFocusId] = useState<number | null>(null);
   const [command, setCommand] = useState<MapCommand | null>(null);
   const token = useRef(0);
@@ -75,6 +76,17 @@ function StudyMap() {
     setQuizOpen(true);
     setExpanded(true);
   };
+
+  const focusQuestion = useCallback((id: number | null) => {
+    setQuizEventId(id);
+    if (id == null) {
+      setFocusId(null);
+      return;
+    }
+    setFocusId(id);
+    token.current += 1;
+    setCommand({ kind: "look", id, token: token.current });
+  }, []);
 
   const advancePawn = () => {
     const index = events.findIndex((item) => item.id === selectedId);
@@ -216,7 +228,7 @@ function StudyMap() {
               go(id, true);
             }}
             command={command}
-            coverRatio={narrow && expanded ? 0.62 : 0}
+            coverRatio={narrow && expanded ? 0.46 : 0}
             loadingLabel={t.loadingMap}
             errorLabel={t.mapError}
           />
@@ -224,7 +236,7 @@ function StudyMap() {
         <aside
           className={cn(
             "absolute inset-x-0 bottom-0 z-20 flex min-h-0 w-full flex-col overflow-hidden border-t border-[#e0d3b8] bg-[#f4e6c8] shadow-[0_-8px_24px_rgba(42,36,28,0.08)]",
-            expanded ? "h-[62%] max-h-full" : "h-auto",
+            expanded ? "h-[46%] max-h-full" : "h-auto",
             "md:static md:z-auto md:h-full md:max-h-none md:w-[min(28rem,40vw)] md:border-t-0 md:border-l md:shadow-none",
           )}
         >
@@ -260,8 +272,10 @@ function StudyMap() {
                 onCorrect={advancePawn}
                 onWrong={revealSpace}
                 onFollow={followPawn}
+                onFocus={focusQuestion}
                 onClose={() => {
                   setQuizOpen(false);
+                  setQuizEventId(null);
                   setFocusId(null);
                 }}
               />
@@ -274,7 +288,13 @@ function StudyMap() {
           </div>
         </aside>
       </div>
-      <TimelineBar events={events} selected={selected} disabled={quizOpen} onSelect={(id) => go(id, true)} />
+      <TimelineBar
+        events={events}
+        selected={quizOpen && quizEventId != null ? (events.find((event) => event.id === quizEventId) ?? selected) : selected}
+        disabled={quizOpen}
+        onSelect={(id) => go(id, true)}
+      />
+      <p className="map-credit">{t.mapCredit}</p>
 
       <dialog ref={indexRef} className="manuscript-dialog m-auto w-[min(36rem,calc(100%-1.5rem))]">
         <div className="flex items-center justify-between border-b border-[#e0d3b8] px-4 py-3">

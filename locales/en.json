@@ -19,6 +19,7 @@
   "order": "Order",
   "loadingMap": "Opening the map of Judea and Galilee…",
   "mapError": "The map did not load. The free map service may be unreachable. Try again in a moment.",
+  "mapCredit": "Terrain: OpenFreeMap and OpenStreetMap. Relief: Esri, USGS, NASA.",
   "legendBiblical": "Explicit text (alta)",
   "legendTraditional": "Tradition",
   "legendUncertain": "Debated or not stated",

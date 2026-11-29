@@ -19,6 +19,7 @@
   "order": "Ordem",
   "loadingMap": "Abrindo o mapa da Judeia e da Galileia…",
   "mapError": "O mapa não carregou. A ligação com os mapas livres pode ter falhado. Tente de novo dentro de alguns instantes.",
+  "mapCredit": "Terreno: OpenFreeMap e OpenStreetMap. Relevo: Esri, USGS, NASA.",
   "legendBiblical": "Texto explícito (alta)",
   "legendTraditional": "Tradição",
   "legendUncertain": "Debatido ou não informado",

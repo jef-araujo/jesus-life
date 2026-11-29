@@ -3,25 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import type { Feature, FeatureCollection, LineString, Point } from "geojson";
 import {
-  AttributionControl,
   Map,
   NavigationControl,
   ScaleControl,
   setWorkerUrl,
   type GeoJSONSource,
-  type MapMouseEvent,
   type PaddingOptions,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { BoardFrame } from "@/components/board-frame";
-import { paintCompanyToken } from "@/features/sprites";
+import { paintBoat, paintNumberedToken, paintPilgrimFrame, paintTree, paintVillage } from "@/features/sprites";
+import { boatCollection, townCollection, treeCollection } from "@/lib/board-art";
 import { boardLabelCollection, shortPlace, type RegionNames } from "@/lib/board-labels";
 import { publicPath } from "@/lib/base-path";
 
 if (typeof window !== "undefined") {
   setWorkerUrl(publicPath("/maplibre-gl-worker.mjs"));
 }
-import { ISRAEL_VIEW, isOffBoard, journeyBounds, withDisplayPoints } from "@/lib/geo";
+import { ISRAEL_VIEW, isOffBoard, journeyBounds, journeyCoordinates, shoreLeg } from "@/lib/geo";
 import { useI18n } from "@/lib/i18n";
 import { loadParchmentStyle } from "@/lib/map-style";
 import type { GospelEvent } from "@/lib/types";
@@ -63,26 +62,53 @@ function markerState(
   return "future";
 }
 
+function fanOffsets(events: GospelEvent[]): globalThis.Map<number, [number, number]> {
+  const cell = 0.02;
+  const groups = new globalThis.Map<string, GospelEvent[]>();
+  for (const event of events) {
+    const key = `${Math.round(event.lat / cell)}:${Math.round(event.lng / cell)}`;
+    const group = groups.get(key);
+    if (group) group.push(event);
+    else groups.set(key, [event]);
+  }
+  const offsets = new globalThis.Map<number, [number, number]>();
+  for (const group of groups.values()) {
+    const orderedGroup = [...group].sort((a, b) => a.id - b.id);
+    const count = orderedGroup.length;
+    const radius = count <= 1 ? 0 : Math.max(26, (count * 48) / (2 * Math.PI));
+    orderedGroup.forEach((event, index) => {
+      const angle = (2 * Math.PI * index) / count - Math.PI / 2;
+      offsets.set(event.id, [Math.cos(angle) * radius, Math.sin(angle) * radius]);
+    });
+  }
+  return offsets;
+}
+
 function eventCollection(
   events: GospelEvent[],
   selectedId: number,
   focusId: number | null,
   visited: ReadonlySet<number>,
 ): FeatureCollection<Point> {
+  const fans = fanOffsets(events);
   return {
     type: "FeatureCollection",
-    features: withDisplayPoints(events).map((event) => ({
-      type: "Feature",
-      geometry: {
-        type: "Point",
-        coordinates: [event.displayLng, event.displayLat],
-      },
-      properties: {
-        id: event.id,
-        n: event.id,
-        state: markerState(event.id, selectedId, focusId, visited),
-      },
-    })),
+    features: events.map((event) => {
+      const [dx, dy] = fans.get(event.id) ?? [0, 0];
+      return {
+        type: "Feature",
+        geometry: {
+          type: "Point",
+          coordinates: [event.lng, event.lat],
+        },
+        properties: {
+          id: event.id,
+          n: event.id,
+          state: markerState(event.id, selectedId, focusId, visited),
+          iconOff: [dx, dy],
+        },
+      };
+    }),
   };
 }
 
@@ -90,19 +116,19 @@ function routeCollection(events: GospelEvent[], selectedId: number): FeatureColl
   const list = ordered(events);
   return {
     type: "FeatureCollection",
-    features: list.slice(0, -1).map((event, index) => {
+    features: list.slice(0, -1).flatMap((event, index) => {
       const next = list[index + 1];
-      return {
-        type: "Feature",
-        geometry: {
-          type: "LineString",
-          coordinates: [
-            [event.lng, event.lat],
-            [next.lng, next.lat],
-          ],
+      if (!next) return [];
+      return [
+        {
+          type: "Feature" as const,
+          geometry: {
+            type: "LineString" as const,
+            coordinates: shoreLeg([event.lng, event.lat], [next.lng, next.lat]),
+          },
+          properties: { lit: next.id <= selectedId ? 1 : 0 },
         },
-        properties: { lit: next.id <= selectedId ? 1 : 0 },
-      };
+      ];
     }),
   };
 }
@@ -116,12 +142,7 @@ function pointFeature(lng: number, lat: number): Feature<Point> {
 }
 
 function routePath(events: GospelEvent[], fromId: number, toId: number): [number, number][] {
-  const list = ordered(events);
-  const from = list.findIndex((event) => event.id === fromId);
-  const to = list.findIndex((event) => event.id === toId);
-  if (from < 0 || to < 0) return [];
-  const slice = from <= to ? list.slice(from, to + 1) : list.slice(to, from + 1).reverse();
-  return slice.map((event) => [event.lng, event.lat]);
+  return journeyCoordinates(events, fromId, toId);
 }
 
 function motionDuration(): number {
@@ -139,7 +160,7 @@ function viewPadding(map: Map, coverRatio: number): PaddingOptions {
 
 function focusZoom(map: Map, event: GospelEvent): number {
   if (isOffBoard(event)) return 8.4;
-  return Math.max(15.4, map.getZoom());
+  return Math.max(12.6, Math.min(map.getZoom(), 13.2));
 }
 
 export function LifeMap({
@@ -169,6 +190,7 @@ export function LifeMap({
   const coverRatioRef = useRef(coverRatio);
   const tokenFrom = useRef<number | null>(null);
   const tokenFrame = useRef<number | null>(null);
+  const walkUntil = useRef(0);
   coverRatioRef.current = coverRatio;
   namesRef.current = t.regions;
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -207,24 +229,30 @@ export function LifeMap({
         const narrowMap = container.clientWidth < 768;
         map.addControl(new NavigationControl({ showCompass: false, visualizePitch: false }), "top-left");
         map.addControl(new ScaleControl({ maxWidth: narrowMap ? 72 : 90, unit: "metric" }), "top-left");
-        map.addControl(new AttributionControl({ compact: narrowMap }), "top-left");
         mapRef.current = map;
 
         map.on("load", () => {
           if (!map || cancelled) return;
           const active = map;
           const visited = new Set(visitedRef.current);
-          if (!active.hasImage("journey-token")) {
-            active.addImage("journey-token", paintCompanyToken(), { pixelRatio: 2 });
+          for (let frame = 0; frame < 4; frame += 1) {
+            active.addImage(`pilgrim-${frame}`, paintPilgrimFrame(frame), { pixelRatio: 2 });
           }
+          for (const event of eventsRef.current) {
+            active.addImage(`space-${event.id}`, paintNumberedToken(event.id, "plain"), { pixelRatio: 2 });
+            active.addImage(`space-now-${event.id}`, paintNumberedToken(event.id, "current"), { pixelRatio: 2 });
+          }
+          active.addImage("board-village", paintVillage(), { pixelRatio: 2 });
+          active.addImage("board-tree", paintTree(), { pixelRatio: 2 });
+          active.addImage("board-boat", paintBoat(), { pixelRatio: 2 });
           active.addSource("route", { type: "geojson", data: routeCollection(eventsRef.current, selectedRef.current) });
           active.addSource("events", {
             type: "geojson",
             data: eventCollection(eventsRef.current, selectedRef.current, focusRef.current, visited),
-            cluster: true,
-            clusterRadius: 36,
-            clusterMaxZoom: 12,
           });
+          active.addSource("board-towns", { type: "geojson", data: townCollection(eventsRef.current) });
+          active.addSource("board-trees", { type: "geojson", data: treeCollection(eventsRef.current) });
+          active.addSource("board-boats", { type: "geojson", data: boatCollection() });
           active.addSource("board-labels", {
             type: "geojson",
             data: boardLabelCollection(eventsRef.current, namesRef.current),
@@ -235,15 +263,48 @@ export function LifeMap({
             data: pointFeature(currentEvent?.lng ?? ISRAEL_VIEW.center[0], currentEvent?.lat ?? ISRAEL_VIEW.center[1]),
           });
           active.addLayer({
+            id: "board-trees",
+            type: "symbol",
+            source: "board-trees",
+            layout: {
+              "icon-image": "board-tree",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 6, 0.45, 11, 0.7, 13, 0.85],
+              "icon-allow-overlap": true,
+            },
+          });
+          active.addLayer({
+            id: "board-boats",
+            type: "symbol",
+            source: "board-boats",
+            layout: {
+              "icon-image": "board-boat",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 7, 0.55, 12, 0.9],
+              "icon-rotate": ["get", "turn"],
+              "icon-allow-overlap": true,
+            },
+          });
+          active.addLayer({
+            id: "board-towns",
+            type: "symbol",
+            source: "board-towns",
+            layout: {
+              "icon-image": "board-village",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 6.5, 0.72, 11, 1.05, 13, 1.2],
+              "icon-anchor": "bottom",
+              "icon-offset": ["case", ["==", ["get", "shore"], 1], ["literal", [-52, -8]], ["literal", [0, -20]]],
+              "icon-allow-overlap": true,
+            },
+          });
+          active.addLayer({
             id: "route-line",
             type: "line",
             source: "route",
             layout: { "line-cap": "round", "line-join": "round" },
             paint: {
-              "line-color": ["case", ["==", ["get", "lit"], 1], "#a67c3d", "#b7a48a"],
-              "line-width": ["case", ["==", ["get", "lit"], 1], 3.2, 2.4],
-              "line-opacity": ["case", ["==", ["get", "lit"], 1], 0.95, 0.55],
-              "line-dasharray": [0.6, 1.5],
+              "line-color": ["case", ["==", ["get", "lit"], 1], "#b8894a", "#e4d2ae"],
+              "line-width": 5,
+              "line-opacity": ["case", ["==", ["get", "lit"], 1], 0.95, 0.8],
+              "line-dasharray": [0.18, 1.05],
             },
           });
           active.addLayer({
@@ -330,99 +391,30 @@ export function LifeMap({
             },
           });
           active.addLayer({
-            id: "clusters",
-            type: "circle",
-            source: "events",
-            filter: ["has", "point_count"],
-            paint: {
-              "circle-color": "#f4e6c8",
-              "circle-radius": ["step", ["get", "point_count"], 16, 6, 18, 14, 22],
-              "circle-stroke-width": 2,
-              "circle-stroke-color": "#5c4030",
-            },
-          });
-          active.addLayer({
-            id: "cluster-count",
+            id: "event-space",
             type: "symbol",
             source: "events",
-            filter: ["has", "point_count"],
             layout: {
-              "text-field": ["get", "point_count_abbreviated"],
-              "text-font": ["Noto Sans Bold"],
-              "text-size": 12,
-            },
-            paint: { "text-color": "#3a2a1c" },
-          });
-          active.addLayer({
-            id: "event-halo",
-            type: "circle",
-            source: "events",
-            filter: ["all", ["!", ["has", "point_count"]], ["match", ["get", "state"], ["current", "focus"], true, false]],
-            paint: {
-              "circle-color": ["match", ["get", "state"], "focus", "#8d2f2a", "#c6a15a"],
-              "circle-radius": 20,
-              "circle-opacity": 0.28,
-              "circle-blur": 0.35,
-            },
-          });
-          active.addLayer({
-            id: "event-circle",
-            type: "circle",
-            source: "events",
-            filter: ["!", ["has", "point_count"]],
-            paint: {
-              "circle-color": [
-                "match",
-                ["get", "state"],
-                "current",
-                "#f0d48a",
-                "focus",
-                "#f8efe0",
-                "done",
-                "#f6ead2",
-                "future",
-                "#efe2c8",
-                "#f6ead2",
+              "icon-image": [
+                "concat",
+                ["case", ["match", ["get", "state"], ["current", "focus"], true, false], "space-now-", "space-"],
+                ["to-string", ["get", "n"]],
               ],
-              "circle-radius": ["match", ["get", "state"], "current", 15, "focus", 15, "done", 13, "future", 12, 12],
-              "circle-stroke-width": 2,
-              "circle-stroke-color": [
-                "match",
-                ["get", "state"],
-                "current",
-                "#5c4030",
-                "focus",
-                "#8d2f2a",
-                "done",
-                "#6b4e2e",
-                "future",
-                "#a89070",
-                "#6b4e2e",
-              ],
+              "icon-size": ["match", ["get", "state"], "current", 1.12, "focus", 1.12, 1],
+              "icon-offset": ["get", "iconOff"],
+              "icon-allow-overlap": true,
+              "icon-ignore-placement": true,
             },
-          });
-          active.addLayer({
-            id: "event-number",
-            type: "symbol",
-            source: "events",
-            filter: ["!", ["has", "point_count"]],
-            layout: {
-              "text-field": ["to-string", ["get", "n"]],
-              "text-font": ["Noto Sans Bold"],
-              "text-size": 11,
-              "text-allow-overlap": true,
-            },
-            paint: { "text-color": "#2c2118" },
           });
           active.addLayer({
             id: "journey-token",
             type: "symbol",
             source: "token",
             layout: {
-              "icon-image": "journey-token",
-              "icon-size": ["interpolate", ["linear"], ["zoom"], 6.5, 1.05, 10, 0.82, 15, 0.68],
+              "icon-image": "pilgrim-0",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 6.5, 0.72, 10, 0.86, 13, 0.95],
               "icon-anchor": "bottom",
-              "icon-offset": [-44, 0],
+              "icon-offset": [16, 2],
               "icon-allow-overlap": true,
               "icon-ignore-placement": true,
             },
@@ -436,30 +428,11 @@ export function LifeMap({
               active.getCanvas().style.cursor = "";
             });
           };
-          pointer("event-circle");
-          pointer("event-number");
-          pointer("clusters");
+          pointer("event-space");
 
-          const choose = (event: MapMouseEvent) => {
-            const features = map?.queryRenderedFeatures(event.point, { layers: ["event-circle", "event-number"] });
-            const id = Number(features?.[0]?.properties?.id);
+          active.on("click", "event-space", (event) => {
+            const id = Number(event.features?.[0]?.properties?.id);
             if (Number.isFinite(id)) onSelectRef.current(id);
-          };
-          active.on("click", "event-circle", choose);
-          active.on("click", "event-number", choose);
-          active.on("click", "clusters", async (event) => {
-            const feature = event.features?.[0];
-            if (!feature || feature.geometry.type !== "Point" || !map) return;
-            const source = map.getSource("events") as GeoJSONSource;
-            const clusterId = Number(feature.properties?.cluster_id);
-            if (!Number.isFinite(clusterId)) return;
-            const zoom = await source.getClusterExpansionZoom(clusterId);
-            map.easeTo({
-              center: feature.geometry.coordinates as [number, number],
-              zoom,
-              duration: motionDuration(),
-              padding: viewPadding(map, coverRatioRef.current),
-            });
           });
 
           active.resize();
@@ -543,6 +516,7 @@ export function LifeMap({
       distance += Math.hypot(point[0] - previous[0], point[1] - previous[1]);
     }
     const duration = Math.min(2400, 600 + distance * 700);
+    walkUntil.current = performance.now() + duration;
     if (tokenFrame.current !== null) cancelAnimationFrame(tokenFrame.current);
     const lengths = [0];
     for (let index = 1; index < path.length; index += 1) {
@@ -574,6 +548,22 @@ export function LifeMap({
       if (tokenFrame.current !== null) cancelAnimationFrame(tokenFrame.current);
     };
   }, [events, selectedId, status]);
+
+  useEffect(() => {
+    if (status !== "ready") return;
+    let frame = 0;
+    let tick = 0;
+    const id = window.setInterval(() => {
+      const map = mapRef.current;
+      if (!map?.getLayer("journey-token")) return;
+      const walking = performance.now() < walkUntil.current;
+      tick += 1;
+      if (!walking && tick % 3 !== 0) return;
+      frame = (frame + 1) % (walking ? 4 : 2);
+      map.setLayoutProperty("journey-token", "icon-image", `pilgrim-${frame}`);
+    }, 180);
+    return () => window.clearInterval(id);
+  }, [status]);
 
   useEffect(() => {
     if (!command || command.token === commandToken.current) return;
@@ -611,6 +601,7 @@ export function LifeMap({
   return (
     <div className="pilgrimage-board absolute inset-0">
       <div ref={containerRef} className="h-full w-full" />
+      <div className="board-grain" />
       <BoardFrame />
       {egypt ? (
         <button type="button" className="egypt-callout" onClick={() => onSelect(egypt.id)}>

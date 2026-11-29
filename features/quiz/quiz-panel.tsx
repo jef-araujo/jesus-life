@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   buildRound,
@@ -29,6 +29,8 @@ type QuizPanelProps = {
   onWrong: (eventId: number) => void;
   onFollow: () => void;
   onClose: () => void;
+  /** The event the question is about, so the footer is not the journey space. */
+  onFocus: (eventId: number | null) => void;
 };
 
 type Phase =
@@ -56,6 +58,7 @@ export function QuizPanel({
   onWrong,
   onFollow,
   onClose,
+  onFocus,
 }: QuizPanelProps) {
   const { locale, t } = useI18n();
   const [mode, setMode] = useState<QuizMode>("place");
@@ -63,6 +66,20 @@ export function QuizPanel({
   const [phase, setPhase] = useState<Phase>({ step: "setup" });
   const byId = useMemo(() => new Map(events.map((event) => [event.id, event])), [events]);
   const opened = poolFor(events, visited, "opened");
+
+  useEffect(() => {
+    if (phase.step !== "ask") {
+      onFocus(null);
+      return;
+    }
+    const question = phase.questions[phase.index];
+    if (!question) {
+      onFocus(null);
+      return;
+    }
+    onFocus(question.kind === "order-four" ? (question.correctIds[0] ?? null) : question.eventId);
+    document.getElementById("quiz-ask")?.scrollIntoView({ block: "start" });
+  }, [onFocus, phase]);
 
   const start = () => {
     const pool = poolFor(events, visited, scope);
@@ -301,7 +318,7 @@ function QuestionView({
   const revealed = byId.get(revealedEventId(question));
 
   return (
-    <div className="mt-4">
+    <div className="mt-4" id="quiz-ask">
       <p className="text-[11px] tracking-[0.14em] text-[#6a5844] uppercase">
         {t.quizQuestion
           .replace("{n}", String(phase.index + 1))
