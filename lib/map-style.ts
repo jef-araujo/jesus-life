@@ -13,9 +13,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * OpenFreeMap Liberty already paints Natural Earth shaded relief (no key).
- * A public Esri hillshade adds relief after that raster runs out, also with no key.
- * Vector colors are shifted to parchment so the close zoom stays an earth-tone map.
+ * OpenFreeMap Liberty supplies terrain and water with no key.
+ * Modern roads, shields, POIs, buildings, borders, and place names are hidden.
+ * Biblical names are drawn separately from the reviewed events.
+ * A public Esri hillshade adds relief. Both attributions stay on the map.
  */
 export function loadParchmentStyle(): Promise<StyleSpecification> {
   if (!cached) {
@@ -46,6 +47,10 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
   };
 
   for (const layer of style.layers) {
+    if (shouldHide(layer)) {
+      hideLayer(layer);
+      continue;
+    }
     recolor(layer);
   }
 
@@ -55,7 +60,9 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
       type: "raster",
       source: "ne2_shaded",
       paint: {
-        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.95, 6, 0.82, 8, 0.4, 11, 0.08],
+        "raster-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.28, 7, 0.22, 9, 0.1, 12, 0],
+        "raster-saturation": -0.55,
+        "raster-contrast": -0.1,
       },
     });
   }
@@ -67,13 +74,47 @@ function parchmentFrom(input: StyleSpecification): StyleSpecification {
     type: "raster",
     source: "esri-hillshade",
     paint: {
-      "raster-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.08, 7, 0.28, 10, 0.48, 13, 0.42],
-      "raster-saturation": -0.9,
-      "raster-contrast": 0.12,
+      "raster-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0.18, 7, 0.34, 10, 0.46, 14, 0.4],
+      "raster-saturation": -1,
+      "raster-contrast": 0.18,
+      "raster-brightness-min": 0.28,
+      "raster-brightness-max": 1,
     },
   });
 
   return style;
+}
+
+function sourceLayer(layer: StyleLayer): string {
+  return "source-layer" in layer && typeof layer["source-layer"] === "string" ? layer["source-layer"] : "";
+}
+
+function shouldHide(layer: StyleLayer): boolean {
+  const from = sourceLayer(layer);
+  if (
+    from === "transportation" ||
+    from === "transportation_name" ||
+    from === "poi" ||
+    from === "place" ||
+    from === "building" ||
+    from === "aeroway" ||
+    from === "aerodrome_label" ||
+    from === "boundary" ||
+    from === "park" ||
+    from === "housenumber"
+  ) {
+    return true;
+  }
+  if (layer.type === "symbol") return true;
+  if (/^(landuse_|park|building|aeroway|boundary|poi_|label_|highway-|road_|tunnel_|bridge_)/.test(layer.id)) {
+    return true;
+  }
+  return false;
+}
+
+function hideLayer(layer: StyleLayer): void {
+  const record = layer as StyleLayer & { layout?: Record<string, unknown> };
+  record.layout = { ...(record.layout ?? {}), visibility: "none" };
 }
 
 function recolor(layer: StyleLayer): void {
@@ -82,43 +123,27 @@ function recolor(layer: StyleLayer): void {
   const id = layer.id;
 
   if (id === "background") {
-    paint["background-color"] = "#e4d3b0";
+    paint["background-color"] = "#e5d2aa";
     return;
   }
   if (id === "natural_earth") {
-    paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.95, 6, 0.82, 8, 0.4, 11, 0.08];
+    paint["raster-opacity"] = ["interpolate", ["linear"], ["zoom"], 0, 0.28, 7, 0.22, 9, 0.1, 12, 0];
+    paint["raster-saturation"] = -0.55;
+    paint["raster-contrast"] = -0.1;
     return;
   }
   if (id === "water") {
-    paint["fill-color"] = "#b7c4ba";
+    paint["fill-color"] = "#6e8b5c";
+    paint["fill-opacity"] = 0.92;
     return;
   }
   if (id.startsWith("waterway") && paint["line-color"] !== undefined) {
-    paint["line-color"] = "#8ea497";
+    paint["line-color"] = "#2f5f86";
+    if (typeof paint["line-opacity"] === "number") paint["line-opacity"] = 0.9;
     return;
   }
-  if (id === "park" || id.startsWith("landcover") || id.startsWith("landuse")) {
-    if (paint["fill-color"] !== undefined) paint["fill-color"] = "#ddd4bc";
-    if (typeof paint["fill-opacity"] === "number") paint["fill-opacity"] = Math.min(paint["fill-opacity"], 0.28);
-    return;
-  }
-  if (id === "building") {
-    paint["fill-color"] = "#e6dcc8";
-    paint["fill-opacity"] = 0.45;
-    return;
-  }
-  if (layer.type === "line" && /road|bridge|rail|highway|tunnel|aeroway/.test(id)) {
-    if (paint["line-color"] !== undefined) {
-      paint["line-color"] = id.includes("casing") ? "#b6a68c" : "#f0e6d4";
-    }
-    return;
-  }
-  if (id.startsWith("boundary") && paint["line-color"] !== undefined) {
-    paint["line-color"] = "#8d7b64";
-    return;
-  }
-  if (layer.type === "symbol") {
-    if (paint["text-color"] !== undefined) paint["text-color"] = "#3c3226";
-    if (paint["text-halo-color"] !== undefined) paint["text-halo-color"] = "#f3ead8";
+  if (id.startsWith("landcover") && paint["fill-color"] !== undefined) {
+    paint["fill-color"] = id.includes("sand") ? "#e4d0a4" : id.includes("wetland") ? "#b7c4a4" : "#d2c29a";
+    paint["fill-opacity"] = 0.28;
   }
 }

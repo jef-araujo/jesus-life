@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isOffBoard } from "@/lib/geo";
 import type { GospelEvent } from "@/lib/types";
 
 type RouteMinimapProps = {
@@ -27,11 +28,13 @@ export function RouteMinimap({ events, currentId, visited, label }: RouteMinimap
       if (!context) return;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
+      const onBoard = events.filter((event) => !isOffBoard(event));
+      const framed = onBoard.length > 0 ? onBoard : events;
       let west = Infinity;
       let south = Infinity;
       let east = -Infinity;
       let north = -Infinity;
-      for (const event of events) {
+      for (const event of framed) {
         west = Math.min(west, event.lng);
         south = Math.min(south, event.lat);
         east = Math.max(east, event.lng);
@@ -53,16 +56,24 @@ export function RouteMinimap({ events, currentId, visited, label }: RouteMinimap
       context.strokeRect(0.5, 0.5, width - 1, height - 1);
 
       context.beginPath();
-      events.forEach((event, index) => {
+      let drawing = false;
+      events.forEach((event) => {
+        if (isOffBoard(event)) {
+          drawing = false;
+          return;
+        }
         const [x, y] = project(event.lng, event.lat);
-        if (index === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
+        if (!drawing) {
+          context.moveTo(x, y);
+          drawing = true;
+        } else context.lineTo(x, y);
       });
       context.strokeStyle = "rgba(125, 98, 48, 0.45)";
       context.lineWidth = 1.4;
       context.stroke();
 
       for (const event of events) {
+        if (isOffBoard(event)) continue;
         const [x, y] = project(event.lng, event.lat);
         const current = event.id === currentId;
         const done = visited.has(event.id);

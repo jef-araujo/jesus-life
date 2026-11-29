@@ -51,10 +51,16 @@ Os dados bíblicos e as notas (`data/events.json` e `data/revisao-events.md`) s�
 
 ## A caminhada
 
-Sobre o mapa há uma caminhada: o caminho em ouro segue a ordem dos acontecimentos, o ponto atual se destaca, e as fases já abertas ficam marcadas neste navegador (`localStorage`, com opção de recomeçar). O painel «Quem está com Jesus» acende a companhia só a partir do trecho em que os Evangelhos a nomeiam. Silhueta apagada não é presença. José deixa de aparecer depois do encontro no templo (Lc 2:41-52); o texto não diz o que ocorreu com ele. Natanael e Bartolomeu, Mateus e Levi, Tadeu e Judas filho de Tiago ficam com a ressalva de que a identificação é tradicional onde o texto não a faz. O outro discípulo de Jo 1:35-40 não é tratado como João.
+Sobre o mapa há uma caminhada: o caminho pontilhado segue a ordem dos acontecimentos, um grupo de figuras encapuzadas avança de espaço em espaço, e as fases já abertas ficam marcadas neste navegador (`localStorage`, com opção de recomeçar). O painel «Quem está com Jesus» acende a companhia só a partir do trecho em que os Evangelhos a nomeiam. Silhueta apagada não é presença. José deixa de aparecer depois do encontro no templo (Lc 2:41-52); o texto não diz o que ocorreu com ele. Natanael e Bartolomeu, Mateus e Levi, Tadeu e Judas filho de Tiago ficam com a ressalva de que a identificação é tradicional onde o texto não a faz. O outro discípulo de Jo 1:35-40 não é tratado como João.
+
+O tabuleiro é um pergaminho com uma cercadura geométrica. O relevo e a água vêm do OpenFreeMap; estradas, números de via, estacionamento, ônibus, hospitais e os nomes modernos de países e cidades não entram no desenho. Os nomes são os lugares do arquivo, mais Galileia, Samaria, Judeia, Pereia, a Decápolis, o mar da Galileia, o Jordão e o mar Morto. A fuga para o Egito permanece na coordenada do arquivo, num letreiro «Egito», sem puxar o recorte inicial até o Sinai. A atribuição do mapa continua visível.
 
 Cada fase guarda um espaço para uma ilustração histórica. Esse espaço está vazio de propósito.
 
+## O quiz
+
+O quiz, em `features/quiz`, lê os acontecimentos só por `lib/events.ts`. Há três modos: lugar, ordem e relato, em português e em inglês. Uma resposta certa avança o grupo um espaço. Uma resposta errada mostra o relato e a Escritura da ficha e leva o mapa ao espaço certo. Onde a certeza não é só alta, a pergunta de lugar não trata o ponto como o lugar exato do versículo. A rodada começa pelos espaços já abertos, com opção do caminho todo. A conta fica neste navegador. Não há placar público.
+
 ## O que fica para depois
 
-Não há quiz, nem ilustração desenhada de cada acontecimento. `features/quiz` continua reservado. `features/scenes` e `features/sprites` desenham a placa vazia e as silhuetas da caminhada, e devem continuar lendo os acontecimentos de `lib/events.ts` sem criar um segundo relato.
+A ilustração histórica de cada acontecimento. `features/scenes` desenha a placa vazia e `features/sprites` desenha as figuras da caminhada. Os dois continuam lendo os acontecimentos de `lib/events.ts`, sem criar um segundo relato.

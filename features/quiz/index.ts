@@ -1,6 +1,14 @@
 /**
- * Reservado para um futuro quiz de memorização dos lugares, da ordem e dos textos.
- * O protótipo não faz perguntas. Quando existir, deve ler os acontecimentos
- * de `@/lib/events` e não criar um segundo relato.
+ * Quiz de memorização dos lugares, da ordem e dos relatos.
+ * Quem chama passa os acontecimentos já lidos de `@/lib/events`.
+ * Não há segundo relato, placar público, nem pedido de rede.
  */
-export {};
+export {
+  buildRound,
+  placeCaution,
+  poolFor,
+  revealedEventId,
+  shuffledOrder,
+  shuffle,
+} from "./questions";
+export type { QuizMode, QuizQuestion, QuizScope, RandomSource } from "./questions";

@@ -20,48 +20,60 @@ export function AngelMark({ className }: { className?: string }) {
   );
 }
 
-function drawRobe(
+/** One hooded robe. The hood is a shadow, not a face, and not a portrait. */
+function drawHooded(
   context: CanvasRenderingContext2D,
   x: number,
+  y: number,
   scale: number,
   color: string,
 ) {
   context.save();
-  context.translate(x, 40);
+  context.translate(x, y);
   context.scale(scale, scale);
   context.fillStyle = color;
   context.beginPath();
-  context.ellipse(0, -16, 4.2, 5, 0, 0, Math.PI * 2);
+  context.moveTo(-8, 18);
+  context.quadraticCurveTo(-9, 4, -3.2, -4);
+  context.lineTo(3.2, -4);
+  context.quadraticCurveTo(9, 4, 8, 18);
+  context.closePath();
   context.fill();
   context.beginPath();
-  context.moveTo(-7, 14);
-  context.quadraticCurveTo(-6, 0, -2.2, -8);
-  context.lineTo(2.2, -8);
-  context.quadraticCurveTo(6, 0, 7, 14);
+  context.moveTo(-5.2, -2);
+  context.quadraticCurveTo(-6.4, -14, 0, -16);
+  context.quadraticCurveTo(6.4, -14, 5.2, -2);
+  context.quadraticCurveTo(0, -6, -5.2, -2);
   context.closePath();
+  context.fill();
+  context.fillStyle = "rgba(18, 12, 8, 0.72)";
+  context.beginPath();
+  context.ellipse(0, -7.2, 2.1, 2.5, 0, 0, Math.PI * 2);
   context.fill();
   context.restore();
 }
 
-/** Small company token for the route. Robes only, no faces. */
+/**
+ * One group of generic hooded pawns for the path.
+ * Colored robes only: no faces, no names, no second copy of the group.
+ */
 export function paintCompanyToken(): ImageData {
   const scale = 2;
   const canvas = document.createElement("canvas");
-  canvas.width = 64 * scale;
+  canvas.width = 112 * scale;
   canvas.height = 64 * scale;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("canvas");
   context.scale(scale, scale);
+  context.fillStyle = "rgba(74, 52, 28, 0.16)";
   context.beginPath();
-  context.arc(32, 36, 20, 0, Math.PI * 2);
-  context.fillStyle = "#f6ecd4";
+  context.ellipse(56, 56, 36, 5, 0, 0, Math.PI * 2);
   context.fill();
-  context.lineWidth = 1.6;
-  context.strokeStyle = "#8d6b2f";
-  context.stroke();
-  drawRobe(context, 24, 0.86, "#6a5344");
-  drawRobe(context, 33, 1, "#3f3228");
-  drawRobe(context, 42, 0.86, "#6a5344");
+  drawHooded(context, 22, 40, 0.92, "#3d5270");
+  drawHooded(context, 40, 38, 0.84, "#8a4e3a");
+  drawHooded(context, 58, 36, 1.05, "#2c241e");
+  drawHooded(context, 78, 40, 0.9, "#5d6a42");
+  drawHooded(context, 94, 42, 0.76, "#6b5344");
   return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
